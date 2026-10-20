@@ -8,7 +8,7 @@ A Shifted é uma marca de smartphones criada por uma equipa de estudantes da Lic
 
 Este site é a montra dessa empresa. Vai ser mostrado na apresentação final do trabalho, num projetor de 1920×1080, e aberto pela docente e pelos colegas no telemóvel através de um QR code. Tem de parecer o site de uma marca premium a sério, com catálogo, páginas de produto, sustentabilidade, mercados, investidores e quem somos. Tudo funciona menos a compra.
 
-O site é também uma decisão de marketing. O estudo de mercado do simulador mostra uma tendência forte para a compra online em todos os segmentos; na Europa, 40% dos clientes Na moda já compram online. Por isso cada página tem de ser coerente com o posicionamento e com as decisões reais da empresa.
+O site é também uma decisão de marketing. O estudo de mercado do simulador mostra uma tendência forte para a compra online em todos os segmentos; na Europa, 40% dos clientes Na moda preferem comprar online. Por isso cada página tem de ser coerente com o posicionamento e com as decisões reais da empresa.
 
 ## 1. Requisitos não negociáveis
 
@@ -25,7 +25,7 @@ O site é também uma decisão de marketing. O estudo de mercado do simulador mo
    - nada de imagens de telemóveis desmontados.
 6. **Imagens próprias.** Os telemóveis são renders feitos no código (SVG/CSS), coerentes com a linha de cada modelo (Sport, Avant). Sem 3D.
 7. **Honestidade.** Aviso académico discreto no rodapé de todas as páginas, explicado em Quem somos. `<meta name="robots" content="noindex, nofollow">` em todas as páginas. Sem analytics nem cookies de rastreio: a marca promete que não recolhe dados pessoais, e o site também não recolhe.
-8. **Qualidade.** WCAG 2.1 AA; responsivo de 390 px a 1920 px; modo claro e modo escuro, ambos obrigatórios (segue o sistema, com botão; o modo apresentação força o claro); `prefers-reduced-motion` respeitado; Lighthouse ≥ 90 em Desempenho, Acessibilidade e Boas práticas (o SEO fica abaixo de propósito, por causa do `noindex`); zero erros na consola.
+8. **Qualidade.** WCAG 2.1 AA, com `<html lang="pt-PT">`, uma ligação "Saltar para o conteúdo" no topo e anel de foco visível em todos os elementos interativos; responsivo de 390 px a 1920 px; modo claro e modo escuro, ambos obrigatórios (segue o sistema, com botão; o modo apresentação força o claro); `prefers-reduced-motion` respeitado; Lighthouse ≥ 90 em Desempenho, Acessibilidade e Boas práticas (o SEO fica abaixo de propósito, por causa do `noindex`); zero erros na consola.
 9. **Funciona sem internet** depois de construído (exportação estática em `out/`), para o caso de a sala não ter rede. Sem pedidos a serviços externos em tempo de execução; fontes e mapa incluídos no projeto.
 
 ## 2. Stack
@@ -55,7 +55,8 @@ O site é também uma decisão de marketing. O estudo de mercado do simulador mo
 | Texto secundário | #C8B5D1 | #66556E |
 | Botão principal (fundo / texto) | #FF8A6B / #1D0F29 | #3B1D54 / #FFFFFF |
 | Acento em texto (links) | #FF9C82 | #B6401F |
-| Lilás (fim do gradiente) | #CDB4FF | #5B2C8F |
+| Lilás | #CDB4FF | #5B2C8F |
+| Gradiente do slogan (texto grande, mínimo 3:1) | #FF9C82 → #CDB4FF | #D2502F → #7A4FC0 |
 
 - **Subpaleta por linha**, com a mesma costura diagonal nas duas:
   - Linha Avant (Ultra): ameixa #4A2468 / #5C2F80 + lilás #CDB4FF (lilás em texto no tema claro: #6B3FA8);
@@ -90,7 +91,7 @@ O site é também uma decisão de marketing. O estudo de mercado do simulador mo
 | 60 a 74 | Desempenho alto | Autonomia alta |
 | abaixo de 60 | Desempenho equilibrado | Autonomia equilibrada |
 
-**Características e segmentos na interface.** Usar os nomes de cliente de `featureCopy` e `segmentCopy` (secção 6), nunca os nomes técnicos. Os nomes técnicos (Entusiastas, Na moda...) só aparecem em Investidores e na linha do tempo da estratégia.
+**Características e segmentos na interface.** Usar os nomes de cliente de `featureCopy` e a frase de cliente de `segments` (secção 6), nunca os nomes técnicos. Os nomes técnicos (Entusiastas, Na moda...) só aparecem em Investidores e na linha do tempo da estratégia.
 
 **Cores dos modelos:** podes propor nomes de cores (só estética, sem mudar o preço). Não inventar versões de memória nem preços diferentes.
 
@@ -100,17 +101,18 @@ Cabeçalho comum: logótipo, Telemóveis, Sustentabilidade, Onde estamos, Invest
 
 Metadados comuns: Open Graph (título, descrição com o aviso académico, imagem 1200×630, de `site` no ficheiro de dados), para o link ficar bem quando partilhado. O `noindex` mantém-se.
 
-1. **Início (`/`)**: hero com o modelo de topo e o slogan; três pilares (Desempenho sem atalhos, Feito com responsabilidade, Design que se nota); modelos em destaque; faixa de sustentabilidade com factos reais do ficheiro de dados; chamada final para o catálogo.
+1. **Início (`/`)**: hero com o modelo de topo e o slogan; três pilares (Desempenho sem atalhos, Feito com responsabilidade, Design que se nota); modelos em destaque; faixa "Responsabilidade, em factos" com factos reais do ficheiro de dados (o título não repete o pilar); chamada final para o catálogo.
 2. **Telemóveis (`/telemoveis`)**: cartões dos modelos (render, nome, linha, níveis, preço, "Ver modelo", "Comparar"). Preparado para até 6 modelos e para filtrar por mercado.
 3. **Página de produto (`/telemoveis/[id]`)**: render grande com seletor de cor; preço; "Adicionar ao carrinho"; níveis de desempenho e autonomia; características com ícones; "Para quem é"; a sustentabilidade deste modelo (fornecedor e reciclagem; a embalagem não se apresenta, ver secção 7); assistência e reparações; ficha técnica com os índices do simulador, em estilo painel de instrumentos.
 4. **Comparar (`/comparar`)**: tabela lado a lado de 2 ou 3 modelos. Nunca deduz "melhor" a partir do preço.
 5. **Sustentabilidade (`/sustentabilidade`)**: só as decisões reais: fornecedor e as suas estrelas de qualidade e sustentabilidade, programa de reciclagem, as três políticas laborais, privacidade (não recolhemos dados pessoais), pontuação ESG por jogada (quando houver). A embalagem não se apresenta.
-   - **Certificação:** só aparece quando `esg.certificationByRound` tiver valor, com esta frase: "Certificação de sustentabilidade [nível] nesta jogada, atribuída por uma empresa externa que avalia os nossos produtos e a empresa em comparação com os concorrentes. Vale só para a jogada em que é adquirida e exige uma pontuação ESG mínima (Bronze 4,75; Prata 5,50; Ouro 6,25)." Os mínimos vêm de `esg.certificationMinScore`.
+   - **Pontuação ESG:** uma só fonte, `esg.scoresByRound[jogada].reputacao` (também na certificação e nos Investidores). Mostra-se como "5,2 de 10", com a nota "escala de 1 (pior) a 10 (melhor) da avaliação externa"; a escala vem de `esg.scoreScale`.
+   - **Certificação:** só aparece quando `esg.certificationByRound` tiver valor, com esta frase: "Certificação de sustentabilidade [nível] nesta jogada, atribuída por uma empresa externa que avalia os nossos produtos e a empresa em comparação com os concorrentes. Vale só para a jogada em que é adquirida e exige uma pontuação ESG mínima (Bronze 4,75; Prata 5,50; Ouro 6,25)." Os mínimos vêm de `esg.certificationMinScore` e comparam-se com a `reputacao` da jogada.
    - **"O que ainda temos de melhorar":** a reparabilidade (nível baixo) e a pontuação externa de design e embalagem da última jogada, lida de `esg.scoresByRound`. A transparência é um dos nossos valores.
 6. **Onde estamos (`/onde-estamos`)**: mapa-mundo plano. Europa realçada como mercado ativo; Ásia em estilo "Brevemente" enquanto o `status` não for `ativo`. Ao passar ou tocar num mercado: unidades vendidas, receita e quota. Seletor de jogada (J1 a J4) que anima a evolução.
-   - Europa = UE-27, Reino Unido, Noruega, Islândia, Suíça e os seis países dos Balcãs Ocidentais. Ásia = Ásia Oriental, do Sudeste e do Sul (classificação M49 da ONU), sem Médio Oriente nem Ásia Central. As listas ISO 3166 numéricas vivem em `markets.*.countries`.
+   - Europa = UE-27, Reino Unido, Noruega, Islândia, Suíça e os seis países dos Balcãs Ocidentais. Ásia = Ásia Oriental, do Sudeste e do Sul (classificação M49 da ONU), sem Médio Oriente nem Ásia Central: o Irão fica de fora e Taiwan (158) entra. As listas ISO 3166 numéricas vivem em `markets.*.countries`; o Kosovo não tem código numérico e identifica-se pelo nome no mapa (E5).
    - Nota sob o mapa: "Regiões ilustrativas: no simulador, a Europa e a Ásia são dois mercados, sem países."
-7. **Investidores (`/investidores`)**: gráfico do preço da ação por jogada; cartões com receita, resultado líquido, quota e I&D da última jogada; tabela por jogada; vendas por segmento, de `rounds[].unitsBySegment` (quando houver dados); posição no ranking pelo preço da ação no fim de cada jogada ("1.º de 8").
+7. **Investidores (`/investidores`)**: gráfico do preço da ação por jogada; cartões com receita, resultado líquido, quota e I&D da última jogada; tabela por jogada; vendas por segmento, de `rounds[].unitsBySegment` (quando houver dados); pontuação ESG por jogada (`reputacao`); posição no ranking pelo preço da ação no fim de cada jogada ("1.º de 8").
 8. **Quem somos (`/quem-somos`)**: a história verdadeira (`brand.origin` e `brand.originLine`); missão, visão, valores; declaração de posicionamento; "A nossa estratégia, jogada a jogada" (linha do tempo com o resumo de cada jogada, de `rounds[].strategy`, e os dados de mercado de `insights`); equipa só com os nomes que autorizarem (escondida enquanto `team` for `null`); QR code para abrir o site no telemóvel (escondido enquanto `site.url` for `null`).
 9. **Apoio (`/apoio`)**: perguntas frequentes sobre reparações, reciclagem, entregas e a loja de demonstração, coerentes com a secção 7. Entregas: "Loja de demonstração: não há entregas."
 10. **404** com a identidade da marca.
@@ -131,9 +133,10 @@ export type RoundMetrics = {
   marketShare: number | null;  // percentagem
 };
 
-// Segmentos do simulador. Europa: Conservadores, Na moda, Socialmente conscientes, Entusiastas.
+// Segmentos do simulador, numa só tabela (ver `segments` abaixo)
 export type EuropaSegment = 'C' | 'NM' | 'SC' | 'E';
 export type AsiaSegment = 'CP' | 'NM' | 'SC' | 'CT';
+export type SegmentId = EuropaSegment | AsiaSegment;
 export type UnitsBySegment = {   // milhares de unidades
   europa: Record<EuropaSegment, number> | null;
   asia: Record<AsiaSegment, number> | null;
@@ -159,7 +162,7 @@ export const levels = {          // índice → nível (secção 4)
 };
 
 export const insights = [        // só em Quem somos, na estratégia
-  { id: 'online-na-moda', text: '40% dos clientes Na moda na Europa já compram online', source: 'Estudo de mercado do simulador CESIM' },
+  { id: 'online-na-moda', text: '40% dos clientes Na moda na Europa preferem comprar online', source: 'Estudo de mercado do simulador CESIM' },
 ];
 
 export const competition = { teams: 8 };
@@ -184,23 +187,27 @@ export const featureCopy = {
   seguranca: 'Segurança reforçada',
 };
 
-export const segmentCopy = {
-  entusiastas: 'Para quem vive a tecnologia',
-  'na-moda': 'Para quem dita tendências',
-  conservadores: 'Para quem quer o essencial bem feito',
-  'socialmente-conscientes': 'Para quem escolhe com consciência',
-};
+export const segments = [        // id curto + mercado; NM e SC existem nos dois mercados
+  { id: 'C', market: 'europa', name: 'Conservadores', copy: 'Para quem quer o essencial bem feito' },
+  { id: 'NM', market: 'europa', name: 'Na moda', copy: 'Para quem dita tendências' },
+  { id: 'SC', market: 'europa', name: 'Socialmente conscientes', copy: 'Para quem escolhe com consciência' },
+  { id: 'E', market: 'europa', name: 'Entusiastas', copy: 'Para quem vive a tecnologia' },
+  { id: 'CP', market: 'asia', name: 'Conscientes do preço', copy: 'Para quem quer o melhor pelo preço certo' },
+  { id: 'NM', market: 'asia', name: 'Na moda', copy: 'Para quem dita tendências' },
+  { id: 'SC', market: 'asia', name: 'Socialmente conscientes', copy: 'Para quem escolhe com consciência' },
+  { id: 'CT', market: 'asia', name: 'Conhecedores de tecnologia', copy: 'Para quem conhece a tecnologia por dentro' },
+];
 
 export const products = [
   { id: 'shifted-pro', name: 'Shifted Pro', line: 'Sport', simulatorDesign: 'Desportivo', performance: 80, battery: 70,
     features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente', 'seguranca'],
     price: { europa: 549, asia: null }, // provisório J1
-    markets: ['europa'], segments: ['entusiastas', 'na-moda'],
+    markets: ['europa'], segments: ['E', 'NM'],
     tagline: 'Potência e autonomia em equilíbrio.', launchedIn: 'J1' },
   { id: 'shifted-ultra', name: 'Shifted Ultra', line: 'Avant', simulatorDesign: 'Vanguarda', performance: 96, battery: 55,
     features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente', 'seguranca'],
     price: { europa: 579, asia: null }, // provisório J1
-    markets: ['europa'], segments: ['na-moda', 'entusiastas'],
+    markets: ['europa'], segments: ['NM', 'E'],
     tagline: 'O nosso telemóvel mais rápido, com um design que não passa despercebido.', launchedIn: 'J1' },
 ];
 
@@ -212,10 +219,10 @@ export const esg = {
   personalData: 'nao-recolhe',
   repairability: 'baixa',            // não prometer reparabilidade alta nem anos de atualizações
   repairService: 'pago',             // há serviço de reparação, pago pelo cliente
-  scoreByRound: { J1: null, J2: null, J3: null, J4: null } as Record<Round, number | null>,   // pontuação ESG global
   certificationByRound: { J1: null, J2: null, J3: null, J4: null } as Record<Round, 'bronze' | 'prata' | 'ouro' | null>,
-  certificationMinScore: { bronze: 4.75, prata: 5.5, ouro: 6.25 },                           // pontuação ESG mínima
-  scoresByRound: { J1: null, J2: null, J3: null, J4: null } as Record<Round, EsgScores | null>, // avaliação externa
+  scoresByRound: { J1: null, J2: null, J3: null, J4: null } as Record<Round, EsgScores | null>, // avaliação externa; reputacao = pontuação ESG global
+  scoreScale: { min: 1, max: 10 },                          // 1 (pior) a 10 (melhor)
+  certificationMinScore: { bronze: 4.75, prata: 5.5, ouro: 6.25 }, // mínimo de reputacao
 };
 
 export const markets = {
@@ -263,4 +270,4 @@ Unidades: receita, resultado e I&D em euros; quota em percentagem; preço da aç
 
 ## 10. Depois de cada jogada (para o README)
 
-Editar só `src/data/shifted.ts`: preencher as métricas da jogada, o resumo da estratégia, a pontuação ESG (`scoreByRound` e `scoresByRound`), a certificação, as vendas por segmento e a posição no ranking; acertar os preços quando deixarem de ser provisórios; mudar a Ásia para `ativo` quando entrarmos; acrescentar produtos novos; preencher `site.url` quando houver endereço público e `team` quando houver nomes autorizados. O commit publica a nova versão.
+Editar só `src/data/shifted.ts`: preencher as métricas da jogada, o resumo da estratégia, a avaliação ESG (`scoresByRound`), a certificação, as vendas por segmento e a posição no ranking; acertar os preços quando deixarem de ser provisórios; mudar a Ásia para `ativo` quando entrarmos; acrescentar produtos novos; preencher `site.url` quando houver endereço público e `team` quando houver nomes autorizados. O commit publica a nova versão.
