@@ -46,7 +46,7 @@ export function ProductCard({ product, market, uid }: ProductCardProps) {
           <Price value={product.price[market]} className="text-2xl font-bold" />
           <div className="flex flex-wrap gap-2">
             <ButtonLink href={compareHref(product.id)} variant="secondary" aria-label={`Comparar o ${product.name}`}>Comparar</ButtonLink>
-            <ButtonLink href={productHref(product)} aria-label={`Ver o ${product.name}`}>Ver modelo</ButtonLink>
+            <ButtonLink href={productHref(product)} aria-label={`Ver modelo: ${product.name}`}>Ver modelo</ButtonLink>
           </div>
         </div>
       </div>
