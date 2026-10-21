@@ -20,8 +20,8 @@ export function Pillars() {
     },
     {
       icon: 'diagonal',
-      title: 'Design que se nota',
-      text: `As linhas ${lines.join(' e ')} partilham a mesma costura diagonal: a mudança, desenhada${trendsetters ? ` ${trendsetters.charAt(0).toLowerCase()}${trendsetters.slice(1)}` : ''}.`,
+      title: 'Design com carácter',
+      text: `A costura diagonal é a assinatura das linhas ${lines.join(' e ')}: a mudança, desenhada${trendsetters ? ` ${trendsetters.charAt(0).toLowerCase()}${trendsetters.slice(1)}` : ''}.`,
     },
   ];
 

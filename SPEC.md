@@ -78,7 +78,7 @@ O site é também uma decisão de marketing. O estudo de mercado do simulador mo
 | Preço Europa (J1) | 549 € | 579 € |
 | Mercados | Europa | Europa |
 | Segmentos (principal primeiro) | Entusiastas, Na moda | Na moda, Entusiastas |
-| Ideia de produto | Potência e autonomia em equilíbrio | O nosso telemóvel mais rápido, com um design que não passa despercebido |
+| Ideia de produto | Potência e autonomia em equilíbrio | O nosso telemóvel mais rápido, com design de vanguarda |
 
 **Topo de gama:** o Ultra, pelo desempenho. O comparador e os textos nunca deduzem "melhor" a partir do preço. Os preços podem mudar a cada jogada e mudam só no ficheiro de dados.
 
@@ -101,7 +101,7 @@ Cabeçalho comum: logótipo, Telemóveis, Sustentabilidade, Onde estamos, Invest
 
 Metadados comuns: Open Graph (título, descrição com o aviso académico, imagem 1200×630, de `site` no ficheiro de dados), para o link ficar bem quando partilhado. O `noindex` mantém-se.
 
-1. **Início (`/`)**: hero com o modelo de topo e o slogan; três pilares (Desempenho sem atalhos, Feito com responsabilidade, Design que se nota); modelos em destaque; faixa "Responsabilidade, em factos" com factos reais do ficheiro de dados (o título não repete o pilar); chamada final para o catálogo.
+1. **Início (`/`)**: hero com o modelo de topo e o slogan; três pilares (Desempenho sem atalhos, Feito com responsabilidade, Design com carácter); modelos em destaque; faixa "Responsabilidade, em factos" com factos reais do ficheiro de dados (o título não repete o pilar); chamada final para o catálogo.
 2. **Telemóveis (`/telemoveis`)**: cartões dos modelos (render, nome, linha, níveis, preço, "Ver modelo", "Comparar"). Preparado para até 6 modelos e para filtrar por mercado.
 3. **Página de produto (`/telemoveis/[id]`)**: render grande com seletor de cor; preço; "Adicionar ao carrinho"; níveis de desempenho e autonomia; características com ícones; "Para quem é"; a sustentabilidade deste modelo (fornecedor e reciclagem; a embalagem não se apresenta, ver secção 7); assistência e reparações; ficha técnica com os índices do simulador, em estilo painel de instrumentos.
 4. **Comparar (`/comparar`)**: tabela lado a lado de 2 ou 3 modelos. Nunca deduz "melhor" a partir do preço.
@@ -176,7 +176,7 @@ export const brand = {
   mission: 'Pôr desempenho de topo nas mãos de quem vive a tecnologia e dita tendências, com uma cadeia de fornecimento responsável e políticas justas para as pessoas.',
   vision: 'Ser a marca premium que mostra que desempenho e responsabilidade cabem no mesmo telemóvel: primeiro na Europa, depois na Ásia.',
   values: ['Desempenho sem atalhos', 'Fornecedores exigentes', 'Respeito pelas pessoas', 'Privacidade', 'Transparência'],
-  positioning: 'Para quem exige desempenho de topo e um design que se nota, a Shifted é a marca premium que junta tecnologia de ponta a um fornecedor de referência em qualidade e sustentabilidade e a políticas laborais exigentes.',
+  positioning: 'Para quem exige desempenho de topo e valoriza o design, a Shifted é a marca premium que junta tecnologia de ponta a um fornecedor de referência em qualidade e sustentabilidade e a políticas laborais exigentes.',
 };
 
 export const featureCopy = {
@@ -208,7 +208,7 @@ export const products = [
     features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente', 'seguranca'],
     price: { europa: 579, asia: null }, // preço da J1
     markets: ['europa'], segments: ['NM', 'E'],
-    tagline: 'O nosso telemóvel mais rápido, com um design que não passa despercebido.', launchedIn: 'J1' },
+    tagline: 'O nosso telemóvel mais rápido, com design de vanguarda.', launchedIn: 'J1' },
 ];
 
 export const esg = {

@@ -120,7 +120,7 @@ export const brand = {
   mission: 'Pôr desempenho de topo nas mãos de quem vive a tecnologia e dita tendências, com uma cadeia de fornecimento responsável e políticas justas para as pessoas.',
   vision: 'Ser a marca premium que mostra que desempenho e responsabilidade cabem no mesmo telemóvel: primeiro na Europa, depois na Ásia.',
   values: ['Desempenho sem atalhos', 'Fornecedores exigentes', 'Respeito pelas pessoas', 'Privacidade', 'Transparência'],
-  positioning: 'Para quem exige desempenho de topo e um design que se nota, a Shifted é a marca premium que junta tecnologia de ponta a um fornecedor de referência em qualidade e sustentabilidade e a políticas laborais exigentes.',
+  positioning: 'Para quem exige desempenho de topo e valoriza o design, a Shifted é a marca premium que junta tecnologia de ponta a um fornecedor de referência em qualidade e sustentabilidade e a políticas laborais exigentes.',
 };
 
 export const featureCopy: Record<FeatureId, string> = {
@@ -157,7 +157,7 @@ export const products: Product[] = [
     features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente', 'seguranca'],
     price: { europa: 579, asia: null }, // preço da J1
     markets: ['europa'], segments: ['NM', 'E'],
-    tagline: 'O nosso telemóvel mais rápido, com um design que não passa despercebido.', launchedIn: 'J1',
+    tagline: 'O nosso telemóvel mais rápido, com design de vanguarda.', launchedIn: 'J1',
     colors: [
       { id: 'ameixa', name: 'Ameixa', render: { body: '#4A2468', body2: '#5C2F80', seam: '#CDB4FF', module: '#361A4D', ring: '#7B57A1', mark: '#A98AC6', frame: '#8B6BA7' } },
       { id: 'lilas', name: 'Lilás', render: { body: '#C9B3EC', body2: '#DCCCF6', seam: '#4A2468', module: '#B59ADB', ring: '#957BC0', mark: '#6E4E9E', frame: '#C3B5DC' } },
