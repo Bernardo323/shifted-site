@@ -37,9 +37,9 @@ export const repairability = REPAIRABILITY[esg.repairability];
 
 // O que quer dizer cada política laboral, em linguagem de cliente (sem números nem metas que não decidimos)
 export const LABOR_POLICY_COPY: Record<string, string> = {
-  'Regulamentações laborais': 'Regras exigentes para as condições de trabalho, os horários e a segurança de quem trabalha connosco.',
-  'Relações empresa–sindicatos': 'Diálogo regular com os sindicatos que representam os trabalhadores.',
-  'Quotas em cargos de gestão': 'Lugares de gestão reservados para que a liderança da empresa seja mais diversa.',
+  'Regulamentações laborais': 'Regras laborais exigentes para quem trabalha connosco.',
+  'Relações empresa–sindicatos': 'Diálogo com os sindicatos que representam os trabalhadores.',
+  'Quotas em cargos de gestão': 'Quotas nos cargos de gestão, para uma liderança mais diversa.',
 };
 
 // Componentes da avaliação ESG externa que mostramos em barras

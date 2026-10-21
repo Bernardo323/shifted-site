@@ -97,7 +97,7 @@ export default function QuemSomosPage() {
               </li>
             ))}
           </ol>
-          <aside aria-labelledby="dados-mercado-titulo" className="card self-start p-6 md:p-8">
+          <div className="card self-start p-6 md:p-8">
             <h3 id="dados-mercado-titulo" className="t-h3">Os dados de mercado que nos guiam</h3>
             <ul className="mt-6 grid gap-6">
               {insights.map((insight) => (
@@ -107,7 +107,7 @@ export default function QuemSomosPage() {
                 </li>
               ))}
             </ul>
-          </aside>
+          </div>
         </div>
       </Section>
 
