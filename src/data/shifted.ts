@@ -105,6 +105,8 @@ export const shop = {
 
 export const insights = [        // só em Quem somos, na estratégia
   { id: 'online-na-moda', text: '40% dos clientes Na moda na Europa preferem comprar online', source: 'Estudo de mercado do simulador CESIM' },
+  { id: 'entusiastas-na-moda', text: 'Entusiastas e Na moda são 75% da procura europeia e os segmentos menos sensíveis ao preço', source: 'Estudo de mercado e Panorama de Mercado do simulador CESIM' },
+  { id: 'politicas-laborais', text: 'Os nossos dois segmentos dão importância às políticas laborais: 2,5 em 3 às relações com os sindicatos (Entusiastas) e 2,25 em 3 às quotas em cargos de gestão (Na moda)', source: 'Estudo de mercado do simulador CESIM' },
 ];
 
 export const competition = { teams: 8 };
@@ -213,7 +215,10 @@ export const markets: Record<MarketId, {
 };
 
 export const rounds: RoundData[] = [
-  { id: 'J1', deadline: '2026-10-26', strategy: null, sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },
+  { id: 'J1', deadline: '2026-10-26',
+    strategy: 'Dois produtos premium, só na Europa: o Shifted Pro para os Entusiastas e o Shifted Ultra para Na moda, os dois segmentos menos sensíveis ao preço. Fixámos os preços em 549 € e 579 € e concentrámos a publicidade nos dois alvos. Decidimos também comprar a certificação Bronze.',
+    // resultados da J1 (métricas, ESG, certificação) só a 27/10
+    sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },
   { id: 'J2', deadline: '2026-11-09', strategy: null, sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },
   { id: 'J3', deadline: '2026-11-16', strategy: null, sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },
   { id: 'J4', deadline: '2026-11-23', strategy: null, sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },

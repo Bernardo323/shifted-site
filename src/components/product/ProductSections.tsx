@@ -1,33 +1,15 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
 import { esg, featureCopy, lineDesigns, seamStory, type Product } from '@/data/shifted';
 import { recycling, repairability, repairService } from '@/lib/esg-copy';
 import { levelLabel, levelSteps } from '@/lib/levels';
 import { compareHref, productSegments, productsByPerformance, shopMarket } from '@/lib/products';
 import { ButtonLink } from '../Button';
 import { LineBackdrop } from '../home/LineBackdrop';
-import { featureIcon, Icon, type IconName } from '../Icon';
+import { featureIcon, Icon } from '../Icon';
 import { PhoneRender } from '../PhoneRender';
 import { ProductCard } from '../ProductCard';
+import { Section, Tile } from '../Section';
 import { Stars } from '../Stars';
-
-function Section({ id, title, intro, children, className = '' }: { id: string; title: string; intro?: ReactNode; children: ReactNode; className?: string }) {
-  return (
-    <section aria-labelledby={`${id}-titulo`} className={`container-site py-16 md:py-24 ${className}`}>
-      <h2 id={`${id}-titulo`} className="t-h2">{title}</h2>
-      {intro && <p className="t-lead mt-3 max-w-[56ch] text-muted">{intro}</p>}
-      <div className="mt-10">{children}</div>
-    </section>
-  );
-}
-
-function Tile({ icon }: { icon: IconName }) {
-  return (
-    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-surface-2 text-(--line-accent-ink)">
-      <Icon name={icon} />
-    </span>
-  );
-}
 
 // 2. Para quem é: as frases de cliente de `segments`, a principal primeiro
 export function Audience({ product }: { product: Product }) {

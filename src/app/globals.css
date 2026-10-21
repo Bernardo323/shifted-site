@@ -267,3 +267,7 @@ svg[data-line] :is(rect, polygon, circle) { transition: fill 0.35s ease; }
 .slide-from-right { animation: slide-from-right 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
 .hero-fade { -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 97%); mask-image: linear-gradient(to bottom, #000 58%, transparent 97%); }
 .hero-glow { -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 98%); mask-image: linear-gradient(to bottom, #000 45%, transparent 98%); }
+
+/* ---------- Acordeão do Apoio: a resposta desliza ao abrir ---------- */
+@keyframes accordion-open { from { opacity: 0; transform: translateY(-6px); } }
+.accordion-panel:not([hidden]) { animation: accordion-open 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
