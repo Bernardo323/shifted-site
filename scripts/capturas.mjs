@@ -1,5 +1,6 @@
 // Capturas de ecrã das páginas exportadas (SPEC, secção 9).
 // Uso: npm run build && npm run capturas -- / /telemoveis
+//      npm run capturas -- /rota-que-nao-existe   (o 404 do próprio documento é esperado)
 //      npm run capturas -- --estados   (cores de cada modelo, carrinho com 2 artigos e aviso, pelo teclado)
 // Guarda em capturas/ e falha se houver erros na consola, 404, scroll horizontal ou falhas de teclado.
 // Usa o Chromium do Playwright se existir; senão o Chrome instalado (ou CHROMIUM_PATH).
@@ -79,13 +80,16 @@ for (const route of routes.length || withStates ? routes : ['/']) {
   for (const [width, height] of SIZES) {
     for (const theme of THEMES) {
       const { page, errors } = await openPage(width, height, theme);
-      await page.goto(base + route, { waitUntil: 'networkidle' });
+      const response = await page.goto(base + route, { waitUntil: 'networkidle' });
+      // Numa rota que não existe, o 404 do próprio documento é o esperado (página 404)
+      const missing = response?.status() === 404;
+      if (missing) errors.splice(errors.indexOf(`404 ${route}`), 1);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(1200); // fim das animações de entrada
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       const name = `${route === '/' ? 'inicio' : route.slice(1).replaceAll('/', '_')}-${width}x${height}-${theme === 'light' ? 'claro' : 'escuro'}.png`;
       await page.screenshot({ path: join(DEST, name), fullPage: true });
-      report(name, [...errors.map((e) => `erro: ${e}`), ...(overflow > 0 ? [`scroll horizontal de ${overflow}px`] : [])]);
+      report(`${name}${missing ? ' (página 404)' : ''}`, [...errors.map((e) => `erro: ${e}`), ...(overflow > 0 ? [`scroll horizontal de ${overflow}px`] : [])]);
       await page.close();
     }
   }

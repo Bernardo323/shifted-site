@@ -21,3 +21,7 @@ const pluralRules = new Intl.PluralRules('pt-PT');
 // "1 artigo", "2 artigos"
 export const plural = (count: number, one: string, other: string) =>
   `${formatNumber(count)} ${pluralRules.select(count) === 'one' ? one : other}`;
+
+// "2026-10-26" → "26 de outubro"
+const dateFormat = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+export const formatDate = (iso: string) => dateFormat.format(new Date(`${iso}T00:00:00Z`));
