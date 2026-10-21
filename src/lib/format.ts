@@ -15,3 +15,9 @@ export const formatEuro = (value: number, digits = 0) => `${formatNumber(value, 
 export const formatPercent = (value: number, digits = 1) => `${formatNumber(value, digits)}%`;
 
 export const formatStars = (value: number) => `${formatNumber(value, Number.isInteger(value) ? 0 : 1)}★`;
+
+const pluralRules = new Intl.PluralRules('pt-PT');
+
+// "1 artigo", "2 artigos"
+export const plural = (count: number, one: string, other: string) =>
+  `${formatNumber(count)} ${pluralRules.select(count) === 'one' ? one : other}`;

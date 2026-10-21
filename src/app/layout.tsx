@@ -2,34 +2,20 @@ import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/syne';
 import '@fontsource-variable/manrope';
 import './globals.css';
+import { CartProvider } from '@/components/cart/CartProvider';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { baseOpenGraph, baseTwitter } from '@/lib/metadata';
 import { THEME_KEY } from '@/lib/theme';
 import { site } from '@/data/shifted';
-
-// A imagem Open Graph precisa de URL absoluto: só é anunciada quando houver site.url.
-const ogImage = site.url ? [{ url: site.og.image, width: 1200, height: 630, alt: site.og.title }] : undefined;
 
 export const metadata: Metadata = {
   ...(site.url && { metadataBase: new URL(site.url) }),
   title: { default: site.og.title, template: '%s · Shifted' },
   description: site.og.description,
   robots: { index: false, follow: false },
-  openGraph: {
-    type: 'website',
-    locale: 'pt_PT',
-    siteName: 'Shifted',
-    title: site.og.title,
-    description: site.og.description,
-    ...(site.url && { url: site.url }),
-    images: ogImage,
-  },
-  twitter: {
-    card: ogImage ? 'summary_large_image' : 'summary',
-    title: site.og.title,
-    description: site.og.description,
-    images: ogImage,
-  },
+  openGraph: baseOpenGraph,
+  twitter: baseTwitter,
 };
 
 export const viewport: Viewport = {
@@ -50,9 +36,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <a href="#conteudo" className="skip-link">Saltar para o conteúdo</a>
-        <Header />
-        <main id="conteudo" tabIndex={-1}>{children}</main>
-        <Footer />
+        <CartProvider>
+          <Header />
+          <main id="conteudo" tabIndex={-1}>{children}</main>
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );
