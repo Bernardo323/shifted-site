@@ -24,6 +24,19 @@ export type UnitsBySegment = {   // milhares de unidades
 // Avaliação ESG externa, por jogada
 export type EsgScores = { E: number; S: number; G: number; longevidade: number; designEmbalagem: number; producao: number; reputacao: number };
 
+// Variáveis do render de cada cor (PhoneRender); o fundo de ecrã é da linha (globals.css)
+export type PhoneColors = {
+  body: string;                // vidro traseiro, abaixo da costura
+  body2: string;               // vidro traseiro, acima da costura
+  seam: string;                // costura diagonal
+  module: string;              // módulo da câmara
+  ring: string;                // anéis das lentes
+  mark: string;                // símbolo no verso
+  frame: string;               // aro metálico e botões
+};
+
+export type ProductColor = { id: string; name: string; render: PhoneColors };
+
 export type Product = {
   id: string;
   name: string;
@@ -37,6 +50,7 @@ export type Product = {
   segments: SegmentId[];       // principal primeiro
   tagline: string;
   launchedIn: Round;
+  colors: ProductColor[];      // só estética, o preço não muda; a primeira é a cor por omissão
 };
 
 export type RoundData = {
@@ -52,7 +66,7 @@ export type RoundData = {
 };
 
 export const site = {
-  url: null as string | null,    // URL público; o QR e a imagem Open Graph ficam escondidos enquanto for null
+  url: 'https://shifted-site.vercel.app' as string | null, // URL público (QR em Quem somos e Open Graph); null esconde-os
   og: {                          // Open Graph; o noindex mantém-se
     title: 'Shifted · The world shifted. Did you?',
     description: 'Projeto académico: a Shifted é uma marca de smartphones criada por estudantes da ESGHT/UAlg no simulador CESIM Marketing. Loja de demonstração.',
@@ -65,6 +79,28 @@ export const team = null as { name: string }[] | null;  // só nomes autorizados
 export const levels = {          // índice → nível (SPEC, secção 4)
   performance: [{ min: 90, label: 'Desempenho máximo' }, { min: 75, label: 'Desempenho muito alto' }, { min: 60, label: 'Desempenho alto' }, { min: 0, label: 'Desempenho equilibrado' }],
   battery: [{ min: 90, label: 'Autonomia máxima' }, { min: 75, label: 'Autonomia muito alta' }, { min: 60, label: 'Autonomia alta' }, { min: 0, label: 'Autonomia equilibrada' }],
+};
+
+export const indexScale = { min: 0, max: 100 };  // índices de desempenho e autonomia do simulador
+
+// Linhas de design: uma linha nova é uma entrada aqui e os tokens [data-line] em globals.css
+export const lineDesigns: Record<Line, { camera: 'vertical' | 'horizontal'; story: string }> = {
+  Avant: {
+    camera: 'vertical',
+    story: 'O módulo da câmara sobe na vertical e a costura em contraste atravessa o verso de um lado ao outro. É para quem quer que o telemóvel diga alguma coisa antes de ser desbloqueado.',
+  },
+  Sport: {
+    camera: 'horizontal',
+    story: 'O módulo da câmara corre na horizontal, as superfícies são limpas e a costura em contraste marca o movimento. É para quem não para e quer um telemóvel que acompanhe o ritmo.',
+  },
+};
+
+export const seamStory = 'A costura diagonal é a assinatura da Shifted e repete-se em todas as linhas: duas superfícies ligeiramente desalinhadas, unidas por um traço de cor. É a mudança de estado, o shift, desenhada no próprio telemóvel.';
+
+// Loja de demonstração (SPEC, requisito 2): não há pagamentos, entregas nem dados pessoais
+export const shop = {
+  maxQuantity: 5,                // por artigo (modelo e cor)
+  notice: 'Loja de demonstração. A Shifted é uma marca criada por estudantes na UC de Marketing da ESGHT/UAlg, no simulador CESIM. As compras estão desativadas e não recolhemos dados.',
 };
 
 export const insights = [        // só em Quem somos, na estratégia
@@ -107,14 +143,24 @@ export const segments: { id: SegmentId; market: MarketId; name: string; copy: st
 export const products: Product[] = [
   { id: 'shifted-pro', name: 'Shifted Pro', line: 'Sport', simulatorDesign: 'Desportivo', performance: 80, battery: 70,
     features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente', 'seguranca'],
-    price: { europa: 549, asia: null }, // provisório J1
+    price: { europa: 549, asia: null }, // preço da J1
     markets: ['europa'], segments: ['E', 'NM'],
-    tagline: 'Potência e autonomia em equilíbrio.', launchedIn: 'J1' },
+    tagline: 'Potência e autonomia em equilíbrio.', launchedIn: 'J1',
+    colors: [
+      { id: 'grafite', name: 'Grafite', render: { body: '#26272D', body2: '#3A3B43', seam: '#FF8A6B', module: '#1B1C21', ring: '#5C5F6A', mark: '#80848F', frame: '#6B6E79' } },
+      { id: 'gelo', name: 'Gelo', render: { body: '#D9DCE1', body2: '#E9EBEE', seam: '#F2704E', module: '#C6CAD1', ring: '#A4A9B3', mark: '#8A8F99', frame: '#BFC3CA' } },
+      { id: 'coral', name: 'Coral', render: { body: '#EC7556', body2: '#FF8F70', seam: '#26272D', module: '#D4603F', ring: '#B4553C', mark: '#9E3F25', frame: '#DE9C88' } },
+    ] },
   { id: 'shifted-ultra', name: 'Shifted Ultra', line: 'Avant', simulatorDesign: 'Vanguarda', performance: 96, battery: 55,
     features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente', 'seguranca'],
-    price: { europa: 579, asia: null }, // provisório J1
+    price: { europa: 579, asia: null }, // preço da J1
     markets: ['europa'], segments: ['NM', 'E'],
-    tagline: 'O nosso telemóvel mais rápido, com um design que não passa despercebido.', launchedIn: 'J1' },
+    tagline: 'O nosso telemóvel mais rápido, com um design que não passa despercebido.', launchedIn: 'J1',
+    colors: [
+      { id: 'ameixa', name: 'Ameixa', render: { body: '#4A2468', body2: '#5C2F80', seam: '#CDB4FF', module: '#361A4D', ring: '#7B57A1', mark: '#A98AC6', frame: '#8B6BA7' } },
+      { id: 'lilas', name: 'Lilás', render: { body: '#C9B3EC', body2: '#DCCCF6', seam: '#4A2468', module: '#B59ADB', ring: '#957BC0', mark: '#6E4E9E', frame: '#C3B5DC' } },
+      { id: 'onix', name: 'Ónix', render: { body: '#3D1B58', body2: '#18141C', seam: '#CDB4FF', module: '#0F0C12', ring: '#4A4253', mark: '#8C7C99', frame: '#4C4654' } },
+    ] },
 ];
 
 export const esg = {
@@ -123,8 +169,9 @@ export const esg = {
   laborPolicies: ['Regulamentações laborais', 'Relações empresa–sindicatos', 'Quotas em cargos de gestão'],
   packaging: { europa: 'dinamica', asia: null }, // decisão real, NÃO se apresenta ao cliente (SPEC, secção 7)
   personalData: 'nao-recolhe',
-  repairability: 'baixa',            // não prometer reparabilidade alta nem anos de atualizações
-  repairService: 'pago',             // há serviço de reparação, pago pelo cliente
+  repairability: 'baixa' as 'baixa' | 'media' | 'alta', // reparabilidade e suporte de software; não prometer anos de atualizações
+  repairService: 'pago' as 'pago' | 'gratuito',         // há serviço de reparação, pago pelo cliente
+  // J1: comprámos a certificação Bronze, mas fica null até os resultados de 27/10 a confirmarem
   certificationByRound: { J1: null, J2: null, J3: null, J4: null } as Record<Round, 'bronze' | 'prata' | 'ouro' | null>,
   scoresByRound: { J1: null, J2: null, J3: null, J4: null } as Record<Round, EsgScores | null>, // avaliação externa; reputacao = pontuação ESG global
   scoreScale: { min: 1, max: 10 },                          // 1 (pior) a 10 (melhor)
@@ -132,13 +179,14 @@ export const esg = {
 };
 
 export const markets: Record<MarketId, {
+  name: string;
   status: 'ativo' | 'planeado';
   since: Round | null;
   countries: string[];           // códigos ISO 3166 numéricos, como no world-atlas
   byRound: Record<Round, RoundMetrics | null>;
 }> = {
   europa: {
-    status: 'ativo', since: 'J1',
+    name: 'Europa', status: 'ativo', since: 'J1',
     countries: [
       // UE-27
       '040', '056', '100', '191', '196', '203', '208', '233', '246', '250', '276', '300', '348', '372', '380', '428', '440',
@@ -151,7 +199,7 @@ export const markets: Record<MarketId, {
     byRound: { J1: null, J2: null, J3: null, J4: null },
   },
   asia: {
-    status: 'planeado', since: null,
+    name: 'Ásia', status: 'planeado', since: null,
     countries: [
       // Ásia Oriental (M49), com Taiwan
       '156', '344', '446', '392', '496', '408', '410', '158',

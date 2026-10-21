@@ -1,11 +1,9 @@
 import { esg } from '@/data/shifted';
+import { PERSONAL_DATA, recycling } from '@/lib/esg-copy';
 import { formatNumber } from '@/lib/format';
 import { ButtonLink } from '../Button';
 import { Icon } from '../Icon';
 import { Stars } from '../Stars';
-
-const RECYCLING = { interna: 'Programa próprio de recolha e reciclagem dos nossos telemóveis.' } as const;
-const PERSONAL_DATA = { 'nao-recolhe': 'Não recolhemos dados pessoais. Este site também não.' } as const;
 
 export function ResponsibilityFacts() {
   return (
@@ -32,7 +30,7 @@ export function ResponsibilityFacts() {
           <li className="card p-6">
             <Icon name="recycle" className="size-7 text-accent-ink" />
             <h3 className="t-h3 mt-4">Reciclagem</h3>
-            <p className="mt-3 text-muted">{RECYCLING[esg.recycling as keyof typeof RECYCLING]}</p>
+            <p className="mt-3 text-muted">{recycling.text}</p>
           </li>
           <li className="card p-6">
             <Icon name="people" className="size-7 text-accent-ink" />

@@ -1,6 +1,6 @@
 import Link from 'next/link';
+import { CartButton } from './cart/CartButton';
 import { HeaderNav } from './HeaderNav';
-import { Icon } from './Icon';
 import { Logo } from './Logo';
 
 export function Header() {
@@ -12,11 +12,7 @@ export function Header() {
         </Link>
         <div className="ml-auto flex items-center gap-2 lg:ml-6 lg:flex-1 lg:justify-between">
           <HeaderNav />
-          {/* Até à E3 o carrinho leva ao catálogo; na E3 abre o carrinho lateral */}
-          <Link href="/telemoveis" className="order-first grid size-11 place-items-center rounded-full hover:bg-surface-2 lg:order-none">
-            <Icon name="bag" />
-            <span className="sr-only">Carrinho</span>
-          </Link>
+          <CartButton className="order-first lg:order-none" />
         </div>
       </div>
     </header>

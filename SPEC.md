@@ -1,6 +1,6 @@
 # Shifted — especificação do site da marca
 
-Versão 2 · 20/10/2026 · Direção visual escolhida na E1: C, Transição. As secções 4 e 6 (produtos e dados) são revistas depois das decisões da J1; os preços são provisórios.
+Versão 3 · 21/10/2026 · J1 decidida pela equipa: produtos e preços confirmados.
 
 ## 0. Contexto
 
@@ -67,7 +67,7 @@ O site é também uma decisão de marketing. O estudo de mercado do simulador mo
 - **Renders:** SVG próprios, com a costura diagonal nas duas linhas e o módulo da câmara diferente entre Sport e Avant. Na E3 ganham realismo (reflexo no vidro, brilho no aro). Nunca desmontados nem em vista explodida.
 - **Tom de voz:** confiante, claro e honesto. Frases curtas. Nada de superlativos vazios.
 
-## 4. Produtos (versão J1, a confirmar)
+## 4. Produtos (J1, decididos a 21/10/2026)
 
 | Campo | Shifted Pro | Shifted Ultra |
 | --- | --- | --- |
@@ -75,14 +75,14 @@ O site é também uma decisão de marketing. O estudo de mercado do simulador mo
 | Índice de desempenho (0-100) | 80 | 96 |
 | Índice de autonomia (0-100) | 70 | 55 |
 | Características (as 5 do simulador) | Câmara, Memória, Resolução do ecrã, Ecrã resistente, Segurança | as mesmas cinco |
-| Preço Europa (provisório J1) | 549 € | 579 € |
+| Preço Europa (J1) | 549 € | 579 € |
 | Mercados | Europa | Europa |
 | Segmentos (principal primeiro) | Entusiastas, Na moda | Na moda, Entusiastas |
 | Ideia de produto | Potência e autonomia em equilíbrio | O nosso telemóvel mais rápido, com um design que não passa despercebido |
 
-**Topo de gama:** o Ultra, pelo desempenho. O comparador e os textos nunca deduzem "melhor" a partir do preço. Os preços estão a ser revistos para a J1 (fecha a 26/10).
+**Topo de gama:** o Ultra, pelo desempenho. O comparador e os textos nunca deduzem "melhor" a partir do preço. Os preços podem mudar a cada jogada e mudam só no ficheiro de dados.
 
-**Índices em linguagem de cliente.** Mostrar o nível; o índice aparece só na ficha técnica ("Índice de desempenho 96/100, simulador CESIM"). Os limiares e os rótulos vivem em `levels`, no ficheiro de dados.
+**Índices em linguagem de cliente.** Mostrar o nível; o índice aparece só na ficha técnica ("Índice de desempenho 96/100, simulador CESIM"), que existe em dois sítios: na página de produto e no fim do comparador. Os limiares e os rótulos vivem em `levels`, no ficheiro de dados.
 
 | Índice | Desempenho | Autonomia |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ O site é também uma decisão de marketing. O estudo de mercado do simulador mo
 
 **Características e segmentos na interface.** Usar os nomes de cliente de `featureCopy` e a frase de cliente de `segments` (secção 6), nunca os nomes técnicos. Os nomes técnicos (Entusiastas, Na moda...) só aparecem em Investidores e na linha do tempo da estratégia.
 
-**Cores dos modelos:** podes propor nomes de cores (só estética, sem mudar o preço). Não inventar versões de memória nem preços diferentes.
+**Cores dos modelos:** só estética, sem mudar o preço; vivem em `products[].colors` (a primeira é a cor por omissão). Ultra: Ameixa, Lilás e Ónix. Pro: Grafite, Gelo e Coral. Não inventar versões de memória nem preços diferentes.
 
 ## 5. Páginas
 
@@ -201,12 +201,12 @@ export const segments = [        // id curto + mercado; NM e SC existem nos dois
 export const products = [
   { id: 'shifted-pro', name: 'Shifted Pro', line: 'Sport', simulatorDesign: 'Desportivo', performance: 80, battery: 70,
     features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente', 'seguranca'],
-    price: { europa: 549, asia: null }, // provisório J1
+    price: { europa: 549, asia: null }, // preço da J1
     markets: ['europa'], segments: ['E', 'NM'],
     tagline: 'Potência e autonomia em equilíbrio.', launchedIn: 'J1' },
   { id: 'shifted-ultra', name: 'Shifted Ultra', line: 'Avant', simulatorDesign: 'Vanguarda', performance: 96, battery: 55,
     features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente', 'seguranca'],
-    price: { europa: 579, asia: null }, // provisório J1
+    price: { europa: 579, asia: null }, // preço da J1
     markets: ['europa'], segments: ['NM', 'E'],
     tagline: 'O nosso telemóvel mais rápido, com um design que não passa despercebido.', launchedIn: 'J1' },
 ];
@@ -254,7 +254,7 @@ Unidades: receita, resultado e I&D em euros; quota em percentagem; preço da aç
 
 1. **E1, Plano e direções visuais.** Feita: direção C (Transição), com os ajustes da secção 3.
 2. **E2, Base.** Projeto Next.js, design system (tokens dos dois temas e das duas linhas, escala tipográfica, botões, cartões, ícones), cabeçalho, rodapé, modo claro/escuro, ficheiro de dados, metadados Open Graph, `npm run capturas` e página Início. Antes de construir, um plano curto para aprovação.
-3. **E3, Loja.** Catálogo, páginas de produto com renders e seletor de cor, comparador e carrinho de demonstração.
+3. **E3, Loja.** Catálogo, páginas de produto com renders e seletor de cor, comparador e carrinho de demonstração. Páginas "Em breve" para Sustentabilidade, Onde estamos, Investidores, Quem somos e Apoio até à E4 e à E5, para o menu não ter ligações partidas.
 4. **E4, Marca.** Sustentabilidade, Quem somos e Apoio.
 5. **E5, Dados vivos.** Onde estamos (mapa com seletor de jogada) e Investidores (gráficos), ligados ao ficheiro de dados.
 6. **E6, Acabamento e publicação.** Animações, acessibilidade, Lighthouse, modo apresentação, página 404, exportação estática. Publicação em GitHub + Vercel com deploy automático a cada commit, para os números poderem ser atualizados editando `src/data/shifted.ts` no próprio GitHub. README com "Como atualizar os números depois de cada jogada" e "Como abrir o site sem internet" (`npx serve out`).
@@ -270,4 +270,4 @@ Unidades: receita, resultado e I&D em euros; quota em percentagem; preço da aç
 
 ## 10. Depois de cada jogada (para o README)
 
-Editar só `src/data/shifted.ts`: preencher as métricas da jogada, o resumo da estratégia, a avaliação ESG (`scoresByRound`), a certificação, as vendas por segmento e a posição no ranking; acertar os preços quando deixarem de ser provisórios; mudar a Ásia para `ativo` quando entrarmos; acrescentar produtos novos; preencher `site.url` quando houver endereço público e `team` quando houver nomes autorizados. O commit publica a nova versão.
+Editar só `src/data/shifted.ts`: preencher as métricas da jogada, o resumo da estratégia, a avaliação ESG (`scoresByRound`), a certificação, as vendas por segmento e a posição no ranking; acertar os preços quando mudarem; mudar a Ásia para `ativo` quando entrarmos; acrescentar produtos novos; preencher `site.url` quando houver endereço público e `team` quando houver nomes autorizados. O commit publica a nova versão.

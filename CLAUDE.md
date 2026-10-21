@@ -22,5 +22,5 @@ Antes de qualquer tarefa, lê o SPEC.md. Ele manda; se algo aqui o contradisser,
 - `npm run dev` — servidor local
 - `npm run build` — exportação estática para `out/`
 - `npm run lint` — verificação
-- `npm run capturas -- / /rota` — capturas Playwright (1920×1080 e 390×844, claro e escuro) em `capturas/`, depois do build
+- `npm run capturas -- / /rota [--estados]` — capturas Playwright (1920×1080 e 390×844, claro e escuro) em `capturas/`, depois do build; `--estados` junta cores, carrinho e aviso, pelo teclado
 - `npm run og` — regenera `public/og.png` (Open Graph)

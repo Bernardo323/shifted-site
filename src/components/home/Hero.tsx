@@ -12,6 +12,7 @@ function splitSlogan(slogan: string) {
 
 export function Hero() {
   const product = topProduct;
+  const color = product.colors[0].render;
   const [first, second] = splitSlogan(brand.slogan.en);
 
   return (
@@ -32,13 +33,19 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto mt-10 h-[clamp(300px,40vw,540px)] w-full max-w-[900px]">
-        <div aria-hidden="true" className="absolute left-[8%] top-[18%] aspect-square w-[52%] rounded-full blur-3xl" style={{ background: 'var(--glow-1)' }} />
-        <div aria-hidden="true" className="absolute right-[6%] top-[10%] aspect-square w-[52%] rounded-full blur-3xl" style={{ background: 'var(--glow-2)' }} />
-        <div className="slide-from-left absolute left-[17%] top-[9%] w-[36%]">
-          <PhoneRender line={product.line} side="back" uid="hero-traseira" className="w-full -rotate-10 drop-shadow-2xl" />
+        {/* Brilhos numa camada mais larga, também esbatida em baixo, para não acabarem numa aresta */}
+        <div aria-hidden="true" className="hero-glow absolute -inset-x-[20%] -top-[25%] bottom-0">
+          <div className="absolute left-[20%] top-[34%] aspect-square w-[37%] rounded-full blur-3xl" style={{ background: 'var(--glow-1)' }} />
+          <div className="absolute right-[18.5%] top-[28%] aspect-square w-[37%] rounded-full blur-3xl" style={{ background: 'var(--glow-2)' }} />
         </div>
-        <div className="slide-from-right absolute left-[46%] top-[3%] w-[36%]">
-          <PhoneRender line={product.line} side="front" uid="hero-frente" className="w-full rotate-10 drop-shadow-2xl" />
+        {/* A parte de baixo dos telemóveis esbate-se: o corte é intencional */}
+        <div className="hero-fade absolute inset-x-0 -top-8 bottom-0 pt-8">
+          <div className="slide-from-left absolute left-[17%] top-[calc(9%+2rem)] w-[36%]">
+            <PhoneRender line={product.line} color={color} side="back" uid="hero-traseira" shadow={false} className="w-full -rotate-10 drop-shadow-2xl" />
+          </div>
+          <div className="slide-from-right absolute left-[46%] top-[calc(3%+2rem)] w-[36%]">
+            <PhoneRender line={product.line} color={color} side="front" uid="hero-frente" shadow={false} className="w-full rotate-10 drop-shadow-2xl" />
+          </div>
         </div>
         <p className="absolute bottom-3 right-4 z-10 rounded-full bg-bg/80 px-2 py-0.5 text-xs text-muted">Render ilustrativo</p>
       </div>
