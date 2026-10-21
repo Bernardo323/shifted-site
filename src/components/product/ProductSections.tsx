@@ -173,7 +173,7 @@ export function Responsibility({ product }: { product: Product }) {
             <div className="flex items-center gap-4"><Tile icon="improve" /><h3 className="t-h3">{repairability.title}</h3></div>
             <p className="mt-4 text-muted">{repairability.text}</p>
             <ButtonLink href="/sustentabilidade" variant="text" className="mt-4">
-              Ver o que estamos a fazer <Icon name="arrow" className="size-5" />
+              Ver a nossa sustentabilidade <Icon name="arrow" className="size-5" />
             </ButtonLink>
           </li>
         </ul>

@@ -31,7 +31,7 @@ export function SpecPanel({ product }: { product: Product }) {
   ];
 
   return (
-    <section id="ficha-tecnica" aria-labelledby="ficha-titulo" className="container-site scroll-mt-24 py-16 md:py-24">
+    <section id="ficha-tecnica" aria-label={`Ficha técnica do ${product.name}`} className="container-site scroll-mt-24 py-16 md:py-24">
       <div data-line={product.line.toLowerCase()} className="spec-panel relative overflow-hidden rounded-[32px] p-6 md:p-10 xl:p-14">
         <svg aria-hidden="true" className="absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none">
           <polygon points="86,0 100,0 100,26" style={{ fill: 'var(--line-base-2)' }} />

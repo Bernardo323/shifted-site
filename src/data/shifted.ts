@@ -87,11 +87,11 @@ export const indexScale = { min: 0, max: 100 };  // índices de desempenho e aut
 export const lineDesigns: Record<Line, { camera: 'vertical' | 'horizontal'; story: string }> = {
   Avant: {
     camera: 'vertical',
-    story: 'A linha Avant parte do design Vanguarda do simulador. O módulo da câmara sobe na vertical e a costura em contraste atravessa o verso de um lado ao outro. É para quem quer que o telemóvel diga alguma coisa antes de ser desbloqueado.',
+    story: 'O módulo da câmara sobe na vertical e a costura em contraste atravessa o verso de um lado ao outro. É para quem quer que o telemóvel diga alguma coisa antes de ser desbloqueado.',
   },
   Sport: {
     camera: 'horizontal',
-    story: 'A linha Sport parte do design Desportivo do simulador. O módulo da câmara corre na horizontal, as superfícies são limpas e a costura em contraste marca o movimento. É para quem não para e quer um telemóvel que acompanhe o ritmo.',
+    story: 'O módulo da câmara corre na horizontal, as superfícies são limpas e a costura em contraste marca o movimento. É para quem não para e quer um telemóvel que acompanhe o ritmo.',
   },
 };
 
