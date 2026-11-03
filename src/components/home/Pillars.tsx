@@ -20,7 +20,7 @@ export function Pillars() {
     },
     {
       icon: 'diagonal',
-      title: 'Design que se nota',
+      title: 'Design com carácter',
       text: `Todos os nossos telemóveis partilham a mesma costura diagonal: a mudança, desenhada${trendsetters ? ` ${trendsetters.charAt(0).toLowerCase()}${trendsetters.slice(1)}` : ''}.`,
     },
   ];

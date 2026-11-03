@@ -21,6 +21,7 @@
   --chart-shifted: #D2502F;
   --chart-market: #8A8291;
   --chart-2: #7A4FC0;
+  --map-land: #E7DCE3;
   --glow-1: rgb(255 138 107 / 0.38);
   --glow-2: rgb(122 79 192 / 0.26);
 }
@@ -46,6 +47,7 @@
     --chart-shifted: #FF8A6B;
     --chart-market: #8F8796;
     --chart-2: #CDB4FF;
+    --map-land: #46305A;
     --glow-1: rgb(255 138 107 / 0.42);
     --glow-2: rgb(205 180 255 / 0.32);
   }
@@ -71,6 +73,7 @@
   --chart-shifted: #FF8A6B;
   --chart-market: #8F8796;
   --chart-2: #CDB4FF;
+  --map-land: #46305A;
   --glow-1: rgb(255 138 107 / 0.42);
   --glow-2: rgb(205 180 255 / 0.32);
 }
@@ -285,3 +288,8 @@ svg[data-line] :is(rect, polygon, circle) { transition: fill 0.35s ease; }
 /* ---------- Acordeão do Apoio: a resposta desliza ao abrir ---------- */
 @keyframes accordion-open { from { opacity: 0; transform: translateY(-6px); } }
 .accordion-panel:not([hidden]) { animation: accordion-open 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* ---------- Onde estamos: mapa dos mercados ---------- */
+.map-region { cursor: pointer; outline: none; }
+.map-region:focus-visible { stroke: var(--focus); stroke-width: 3px; }
+.map-bubble { transition: r 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
