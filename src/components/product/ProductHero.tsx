@@ -78,7 +78,7 @@ export function ProductHero({ product }: { product: Product }) {
           <p className="t-lead mt-4 max-w-[40ch] text-muted">{product.tagline}</p>
 
           <div className="mt-8">
-            <p id="cor-label" className="font-semibold">Cor: <span className="font-bold">{color.name}</span></p>
+            <p id="cor-label" className="font-semibold">Cor: <span key={color.id} className="fade-in inline-block font-bold">{color.name}</span></p>
             <RadioGroup options={product.colors.map((option) => ({ value: option.id, label: option.name, render: option.render }))}
               value={color.id} onChange={setColorId} labelledBy="cor-label" className="mt-3 flex flex-wrap gap-3"
               optionClassName="swatch-option" renderOption={(option) => <Swatch color={option.render} className="size-9" />} />

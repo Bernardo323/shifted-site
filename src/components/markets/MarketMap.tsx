@@ -3,7 +3,7 @@
 import { useState, type KeyboardEvent } from 'react';
 import { markets, rounds, type MarketId, type Round, type RoundMetrics } from '@/data/shifted';
 import { RadioGroup } from '@/components/RadioGroup';
-import { formatEuro, formatNumber, formatPercent } from '@/lib/format';
+import { formatMillions, formatNumber, formatPercent } from '@/lib/format';
 import type { WorldMap } from '@/lib/map';
 import { roundName, roundTitle } from '@/lib/rounds';
 
@@ -55,7 +55,7 @@ export function MarketMap({ map }: { map: WorldMap }) {
 
   const metrics = view.kind === 'dados' ? [
     { label: 'Unidades vendidas', value: view.metrics.units === null ? null : formatNumber(view.metrics.units) },
-    { label: 'Receita', value: view.metrics.revenue === null ? null : formatEuro(view.metrics.revenue) },
+    { label: 'Receita', value: view.metrics.revenue === null ? null : formatMillions(view.metrics.revenue) },
     { label: 'Quota de mercado', value: view.metrics.marketShare === null ? null : formatPercent(view.metrics.marketShare) },
   ] : [];
 

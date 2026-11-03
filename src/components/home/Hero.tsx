@@ -38,6 +38,18 @@ export function Hero() {
           <div className="absolute left-[20%] top-[34%] aspect-square w-[37%] rounded-full blur-3xl" style={{ background: 'var(--glow-1)' }} />
           <div className="absolute right-[18.5%] top-[28%] aspect-square w-[37%] rounded-full blur-3xl" style={{ background: 'var(--glow-2)' }} />
         </div>
+        {/* A costura diagonal da marca atravessa o hero (desliza da esquerda ao abrir) */}
+        <svg aria-hidden="true" className="hero-glow absolute inset-y-0 left-1/2 h-full w-screen -translate-x-1/2" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="hero-costura">
+              <stop offset="0" style={{ stopColor: 'var(--accent)' }} stopOpacity="0" />
+              <stop offset=".3" style={{ stopColor: 'var(--accent)' }} />
+              <stop offset=".7" style={{ stopColor: 'var(--accent)' }} />
+              <stop offset="1" style={{ stopColor: 'var(--accent)' }} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <polygon className="seam-slide" points="0,74 100,30 100,31.2 0,75.2" fill="url(#hero-costura)" opacity=".6" />
+        </svg>
         {/* A parte de baixo dos telemóveis esbate-se: o corte é intencional */}
         <div className="hero-fade absolute inset-x-0 -top-8 bottom-0 pt-8">
           <div className="slide-from-left absolute left-[17%] top-[calc(9%+2rem)] w-[36%]">

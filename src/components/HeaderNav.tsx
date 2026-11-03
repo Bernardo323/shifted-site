@@ -32,7 +32,7 @@ export function HeaderNav() {
           {NAV.map((item) => (
             <li key={item.href}>
               <Link href={item.href} aria-current={current(item.href)}
-                className="rounded-full px-3 py-2 font-semibold text-ink/85 hover:text-ink aria-[current=page]:bg-surface-2 aria-[current=page]:text-ink">
+                className="whitespace-nowrap rounded-full px-3 py-2 font-semibold text-ink/85 hover:text-ink aria-[current=page]:bg-surface-2 aria-[current=page]:text-ink">
                 {item.label}
               </Link>
             </li>

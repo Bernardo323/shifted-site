@@ -5,8 +5,10 @@ import './globals.css';
 import { CartProvider } from '@/components/cart/CartProvider';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { PresentationMode } from '@/components/PresentationMode';
+import { Reveal } from '@/components/Reveal';
 import { baseOpenGraph, baseTwitter } from '@/lib/metadata';
-import { THEME_KEY } from '@/lib/theme';
+import { PRESENTATION_KEY, PRESENTATION_PARAM, THEME_KEY } from '@/lib/theme';
 import { site } from '@/data/shifted';
 
 export const metadata: Metadata = {
@@ -26,7 +28,8 @@ export const viewport: Viewport = {
 };
 
 // Corre antes da primeira pintura: aplica a escolha guardada ou a preferência do sistema.
-const themeScript = `(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';try{var t=localStorage.getItem('${THEME_KEY}');d.dataset.theme=t==='dark'||t==='light'?t:m}catch(e){d.dataset.theme=m}})()`;
+// Com ?apresentacao=1 liga o modo apresentação (fica nesta aba; ?apresentacao=0 desliga), que força o tema claro.
+const themeScript = `(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',q=new URLSearchParams(location.search).get('${PRESENTATION_PARAM}'),p=q==='1',t=null;try{if(q==='1')sessionStorage.setItem('${PRESENTATION_KEY}','1');else if(q==='0')sessionStorage.removeItem('${PRESENTATION_KEY}');p=sessionStorage.getItem('${PRESENTATION_KEY}')==='1';t=localStorage.getItem('${THEME_KEY}')}catch(e){}if(p)d.dataset.apresentacao='';d.dataset.theme=p?'light':t==='dark'||t==='light'?t:m})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -41,6 +44,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main id="conteudo" tabIndex={-1}>{children}</main>
           <Footer />
         </CartProvider>
+        <PresentationMode />
+        <Reveal />
       </body>
     </html>
   );

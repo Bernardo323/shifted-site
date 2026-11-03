@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
-import { THEME_KEY } from '@/lib/theme';
+import { isPresenting, savedTheme, THEME_KEY } from '@/lib/theme';
 
 const subscribe = (onChange: () => void) => {
   const observer = new MutationObserver(onChange);
@@ -11,14 +11,6 @@ const subscribe = (onChange: () => void) => {
 const getSnapshot = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 const getServerSnapshot = () => null;
 
-const savedTheme = () => {
-  try {
-    return localStorage.getItem(THEME_KEY);
-  } catch {
-    return null;
-  }
-};
-
 // Segue o sistema até a pessoa escolher; a escolha fica só neste browser.
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
@@ -27,7 +19,7 @@ export function ThemeToggle() {
   useEffect(() => {
     const media = matchMedia('(prefers-color-scheme: dark)');
     const follow = () => {
-      if (!savedTheme()) document.documentElement.dataset.theme = media.matches ? 'dark' : 'light';
+      if (!savedTheme() && !isPresenting()) document.documentElement.dataset.theme = media.matches ? 'dark' : 'light';
     };
     media.addEventListener('change', follow);
     return () => media.removeEventListener('change', follow);
@@ -45,7 +37,7 @@ export function ThemeToggle() {
 
   return (
     <button type="button" onClick={toggle} aria-pressed={theme === null ? undefined : dark}
-      className="inline-flex min-h-11 items-center gap-3 rounded-full px-1 font-semibold">
+      className="theme-toggle inline-flex min-h-11 items-center gap-3 rounded-full px-1 font-semibold">
       <span aria-hidden="true" className="relative block h-6 w-11 shrink-0 rounded-full bg-surface-2 ring-1 ring-line">
         <span className={`absolute left-0 top-1 size-4 rounded-full bg-accent transition-transform duration-300 ${dark ? 'translate-x-6' : 'translate-x-1'}`} />
       </span>

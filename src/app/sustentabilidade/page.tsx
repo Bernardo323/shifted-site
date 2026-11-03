@@ -85,14 +85,12 @@ export default function SustentabilidadePage() {
             </LinePanel>
             <dl className="card grid content-center gap-6 p-6 md:p-10">
               {ESG_COMPONENTS.map(({ key, label }) => (
-                <div key={key}>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <dt className="font-bold">{label}</dt>
-                    <dd className="num font-semibold">{scoreText(scores[key])}</dd>
-                  </div>
-                  <div aria-hidden="true" className="mt-2 h-3 rounded-full bg-surface-2 ring-1 ring-line">
+                <div key={key} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4">
+                  <dt className="font-bold">{label}</dt>
+                  <dd className="num font-semibold">{scoreText(scores[key])}</dd>
+                  <dd aria-hidden="true" className="col-span-2 mt-2 h-3 rounded-full bg-surface-2 ring-1 ring-line">
                     <div className="h-full rounded-full bg-(--chart-shifted)" style={{ width: `${scoreRatio(scores[key]) * 100}%` }} />
-                  </div>
+                  </dd>
                 </div>
               ))}
             </dl>
