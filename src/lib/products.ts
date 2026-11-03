@@ -1,4 +1,5 @@
 import { brand, indexScale, markets, products, segments, type MarketId, type Product, type ProductColor } from '@/data/shifted';
+import { latestStrategyRound } from './rounds';
 
 // O modelo de topo é o de maior desempenho; o preço nunca decide "melhor".
 export const productsByPerformance: Product[] = [...products].sort((a, b) => b.performance - a.performance);
@@ -17,6 +18,9 @@ export const threeColumns = (count: number) => count === 3 || count > 4;
 
 // Três lentes nos modelos com a característica Câmara, duas nos outros (SPEC, secção 3)
 export const lensCount = (product: Product) => (product.features.includes('camara') ? 3 : 2);
+
+// Etiqueta "Novo": lançado na última jogada com estratégia; sai sozinha quando a jogada seguinte tiver estratégia
+export const isNew = (product: Product) => product.launchedIn === latestStrategyRound?.id;
 
 export const marketIds = Object.keys(markets) as MarketId[];
 

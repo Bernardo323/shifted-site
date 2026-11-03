@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { esg, markets, rounds, type MarketId } from '@/data/shifted';
+import { esg, markets, rounds, type MarketId, type RoundData } from '@/data/shifted';
 import { ButtonLink } from '@/components/Button';
 import { ComingSoon } from '@/components/ComingSoon';
 import { Icon } from '@/components/Icon';
@@ -10,7 +10,7 @@ import { SharePriceChart } from '@/components/investors/SharePriceChart';
 import { scoreRatio, scoreScaleNote, scoreText } from '@/lib/esg';
 import { formatEuro, formatMillions, formatPercent } from '@/lib/format';
 import { pageMetadata } from '@/lib/metadata';
-import { hasResults, latestResultRound, rankText, roundName, roundTitle } from '@/lib/rounds';
+import { hasResults, latestResultRound, rankText, resultRounds, roundName, roundTitle } from '@/lib/rounds';
 
 const text = 'O preço da ação, a receita, o resultado e a quota de mercado da Shifted, jogada a jogada.';
 
@@ -28,6 +28,25 @@ const pill = 't-label inline-block rounded-full bg-surface-2 px-3 py-1 text-mute
 const emBreve = <span className={pill}>Em breve</span>;
 const show = (value: number | null | undefined, format: (value: number) => string): ReactNode =>
   value == null ? emBreve : format(value);
+
+// Comunicados (SPEC, secção 5, página 7): uma frase feita só com os dados da jogada; o que for null fica de fora
+const listFormat = new Intl.ListFormat('pt-PT', { type: 'conjunction' });
+const keep = (value: string) => value.replaceAll(' ', ' '); // sem quebra de linha entre o número e a unidade (81,6 M€)
+function releaseSentence(round: RoundData) {
+  const rank = round.rank === null ? '' : `${rankText(round.rank)} no ranking do simulador`;
+  const opening = round.sharePrice === null
+    ? `A Shifted fechou a ${roundName(round.id)}${rank && ` em ${rank}`}`
+    : `A ação da Shifted fechou a ${roundName(round.id)} a ${keep(formatEuro(round.sharePrice, 2))}${rank && ` (${rank})`}`;
+  const details = [
+    ...(round.revenue === null ? [] : [`uma receita de ${keep(formatMillions(round.revenue))}`]),
+    ...(round.netProfit === null ? [] : [`um resultado líquido de ${keep(formatMillions(round.netProfit))}`]),
+    ...marketIds.flatMap((id) => {
+      const share = markets[id].byRound[round.id]?.marketShare;
+      return share == null ? [] : [`uma quota de ${formatPercent(share)} na ${markets[id].name}`];
+    }),
+  ];
+  return `${opening}${details.length ? `, com ${listFormat.format(details)}` : ''}.`;
+}
 
 export default function InvestidoresPage() {
   const latest = latestResultRound;
@@ -169,6 +188,27 @@ export default function InvestidoresPage() {
           )}
         </div>
       )}
+
+      <Section id="comunicados" title="Comunicados" className="pt-0 md:pt-0">
+        <ol className="grid gap-4">
+          {[...resultRounds].reverse().map((round) => (
+            <li key={round.id}>
+              <article aria-labelledby={`comunicado-${round.id}`} className="card grid gap-6 p-6 md:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+                <div>
+                  <h3 id={`comunicado-${round.id}`} className="t-h3">Resultados da {roundName(round.id)}</h3>
+                  <p className="t-lead mt-3">{releaseSentence(round)}</p>
+                </div>
+                {round.strategy && (
+                  <div className="border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+                    <h4 className="t-label text-muted">Estratégia</h4>
+                    <p className="mt-2 text-muted">{round.strategy}</p>
+                  </div>
+                )}
+              </article>
+            </li>
+          ))}
+        </ol>
+      </Section>
     </>
   );
 }

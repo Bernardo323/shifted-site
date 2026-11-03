@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { MarketId, Product } from '@/data/shifted';
-import { compareHref, lensCount, productHref } from '@/lib/products';
+import { compareHref, isNew, lensCount, productHref } from '@/lib/products';
 import { ButtonLink } from './Button';
 import { LineBackdrop } from './home/LineBackdrop';
 import { Level } from './Level';
@@ -26,7 +26,10 @@ export function ProductCard({ product, market, uid }: ProductCardProps) {
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6 md:p-8">
         <div>
-          <p className="t-label text-(--line-accent-ink)">Linha {product.line}</p>
+          <p className="t-label flex flex-wrap items-center gap-x-3 gap-y-1 text-(--line-accent-ink)">
+            <span>Linha {product.line}</span>
+            {isNew(product) && <span className="badge-new"><span className="sr-only">, </span>Novo</span>}
+          </p>
           <h3 className="t-h3 mt-1">
             <Link href={productHref(product)} className="rounded-sm hover:underline">{product.name}</Link>
           </h3>

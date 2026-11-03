@@ -1,10 +1,10 @@
 import { QRCodeSVG } from 'qrcode.react';
-import { brand, insights, rounds, site, team } from '@/data/shifted';
+import { brand, insights, nextYear, rounds, site, team } from '@/data/shifted';
 import type { IconName } from '@/components/Icon';
 import { LinePanel } from '@/components/LinePanel';
 import { Logo } from '@/components/Logo';
 import { Section, Tile } from '@/components/Section';
-import { formatDate } from '@/lib/format';
+import { formatDate, formatNumber } from '@/lib/format';
 import { pageMetadata } from '@/lib/metadata';
 import { roundName } from '@/lib/rounds';
 
@@ -96,6 +96,17 @@ export default function QuemSomosPage() {
                   : <p className="t-label mt-3 inline-block rounded-full bg-surface-2 px-3 py-1 text-muted">Em breve</p>}
               </li>
             ))}
+            {/* Ano 5: o ano a seguir à última jogada (cada jogada é um ano do simulador), lido de nextYear */}
+            {nextYear && (
+              <li className="relative">
+                <span aria-hidden="true" className="absolute -left-[41px] top-1 size-4 rounded-full bg-lilac md:-left-[49px]" />
+                <h3 className="t-h3">Ano {formatNumber(rounds.length + 1)}</h3>
+                <p className="mt-3 max-w-[60ch] font-semibold">{nextYear.title}</p>
+                <ul className="mt-3 grid max-w-[60ch] list-disc gap-2 pl-5">
+                  {nextYear.points.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+              </li>
+            )}
           </ol>
           <div className="card self-start p-6 md:p-8">
             <h3 id="dados-mercado-titulo" className="t-h3">Os dados de mercado que nos guiam</h3>

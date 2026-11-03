@@ -29,10 +29,15 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="container-site py-6 text-sm text-muted">
-          Projeto académico. A Shifted é uma marca criada por estudantes da Licenciatura em Gestão da ESGHT, Universidade do Algarve,
-          na unidade curricular de Marketing, no simulador CESIM Marketing. Não é uma empresa real: a loja é de demonstração e não recolhemos dados.
-        </p>
+        <div className="container-site flex flex-col gap-2 py-6 text-sm md:flex-row md:items-start md:justify-between md:gap-12">
+          <p className="max-w-[110ch] text-muted">
+            Projeto académico. A Shifted é uma marca criada por estudantes da Licenciatura em Gestão da ESGHT, Universidade do Algarve,
+            na unidade curricular de Marketing, no simulador CESIM Marketing. Não é uma empresa real: a loja é de demonstração e não recolhemos dados.
+          </p>
+          <Link href="/privacidade" className="inline-block shrink-0 self-start rounded-md py-1 font-semibold text-ink/85 hover:text-ink hover:underline md:-mt-1">
+            Privacidade
+          </Link>
+        </div>
       </div>
     </footer>
   );
