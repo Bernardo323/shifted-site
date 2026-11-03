@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { isPresenting, preferredTheme, PRESENTATION_KEY, PRESENTATION_PARAM } from '@/lib/theme';
 
 const subscribe = (onChange: () => void) => {
@@ -9,6 +9,9 @@ const subscribe = (onChange: () => void) => {
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-apresentacao'] });
   return () => observer.disconnect();
 };
+
+const SHOW_MS = 4000; // o aviso fica à vista 4 segundos quando o modo liga (e depois de Esc)
+const CORNER_PX = 48; // margem à volta do aviso que conta como canto inferior esquerdo
 
 const NEXT = ['ArrowDown', 'ArrowRight', 'PageDown'];
 const PREVIOUS = ['ArrowUp', 'ArrowLeft', 'PageUp'];
@@ -43,10 +46,41 @@ function exit() {
   }
 }
 
-// Modo apresentação (SPEC, secção 5): aviso visível com "Sair" e, no Início, setas para mudar de secção.
+// Modo apresentação (SPEC, secção 5): aviso discreto com "Sair" e, no Início, setas para mudar de secção.
 export function PresentationMode() {
   const presenting = useSyncExternalStore(subscribe, isPresenting, () => false);
   const home = usePathname() === '/';
+  const [shown, setShown] = useState(true);
+  const bar = useRef<HTMLElement>(null);
+
+  // O aviso aparece 4 segundos quando o modo liga e depois esconde-se. Volta enquanto o rato estiver no canto inferior
+  // esquerdo e durante 4 segundos depois de Esc; com o foco do teclado, o CSS mostra-o (:focus-within).
+  useEffect(() => {
+    if (!presenting) return;
+    let corner = false;
+    let timer = window.setTimeout(() => setShown(false), SHOW_MS);
+    const onMove = (event: MouseEvent) => {
+      const rect = bar.current?.getBoundingClientRect();
+      const inside = !!rect && event.clientX <= rect.right + CORNER_PX && event.clientY >= rect.top - CORNER_PX;
+      if (inside === corner) return;
+      corner = inside;
+      clearTimeout(timer);
+      setShown(inside);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return; // o Esc de um diálogo é só para o fechar
+      clearTimeout(timer);
+      setShown(true);
+      timer = window.setTimeout(() => !corner && setShown(false), SHOW_MS);
+    };
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [presenting]);
 
   useEffect(() => {
     if (!presenting || !home) return;
@@ -63,7 +97,7 @@ export function PresentationMode() {
 
   if (!presenting) return null;
   return (
-    <aside aria-label="Modo apresentação" className="presentation-bar flex items-center gap-3 rounded-full bg-surface py-1.5 pl-4 pr-1.5 text-sm shadow-lg ring-1 ring-line">
+    <aside ref={bar} aria-label="Modo apresentação" data-hidden={!shown || undefined} className="presentation-bar flex items-center gap-3 rounded-full bg-surface py-1.5 pl-4 pr-1.5 text-sm shadow-lg ring-1 ring-line">
       <p className="font-semibold">
         Modo apresentação
         {home && <span className="hidden font-normal text-muted lg:inline"> · setas para mudar de secção</span>}

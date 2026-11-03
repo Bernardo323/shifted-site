@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { shop, type Product } from '@/data/shifted';
 import { addItem, useCartItems } from '@/lib/cart';
 import { plural } from '@/lib/format';
-import { compareHref, getColor, lensCount, shopPrice } from '@/lib/products';
+import { compareHref, getColor, isNew, lensCount, shopPrice } from '@/lib/products';
 import { ButtonLink } from '../Button';
 import { useCartDrawer } from '../cart/CartProvider';
 import { Icon } from '../Icon';
@@ -73,7 +73,10 @@ export function ProductHero({ product }: { product: Product }) {
         </div>
 
         <div>
-          <p className="t-label text-(--line-accent-ink)">Linha {product.line}</p>
+          <p className="t-label flex flex-wrap items-center gap-x-3 gap-y-1 text-(--line-accent-ink)">
+            <span>Linha {product.line}</span>
+            {isNew(product) && <span className="badge-new"><span className="sr-only">, </span>Novo</span>}
+          </p>
           <h1 id="produto-titulo" className="t-h1 mt-2">{product.name}</h1>
           <p className="t-lead mt-4 max-w-[40ch] text-muted">{product.tagline}</p>
 

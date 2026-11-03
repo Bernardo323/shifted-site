@@ -109,7 +109,7 @@ Na J1, o Pro tinha 80/70 e custava 549 €; o Ultra era Vanguarda, com 96/55, a 
 
 ## 5. Páginas
 
-Cabeçalho comum: logótipo, Telemóveis, Sustentabilidade, Onde estamos, Investidores, Quem somos, Apoio, ícone do carrinho. Rodapé comum: links, aviso académico, botão de modo claro/escuro.
+Cabeçalho comum: logótipo, Telemóveis, Sustentabilidade, Onde estamos, Investidores, Quem somos, Apoio, ícone do carrinho. Rodapé comum: links, ligação para a Privacidade, aviso académico, botão de modo claro/escuro.
 
 Metadados comuns: Open Graph (título, descrição com o aviso académico, imagem 1200×630, de `site` no ficheiro de dados), para o link ficar bem quando partilhado. O `noindex` mantém-se.
 
@@ -130,11 +130,22 @@ Metadados comuns: Open Graph (título, descrição com o aviso académico, image
    - Europa = UE-27, Reino Unido, Noruega, Islândia, Suíça e os seis países dos Balcãs Ocidentais. Ásia = Ásia Oriental, do Sudeste e do Sul (classificação M49 da ONU), sem Médio Oriente nem Ásia Central: o Irão fica de fora e Taiwan (158) entra. As listas ISO 3166 numéricas vivem em `markets.*.countries`; o Kosovo não tem código numérico e identifica-se pelo nome no mapa (E5).
    - Nota sob o mapa: "Regiões ilustrativas: no simulador, a Europa e a Ásia são dois mercados, sem países."
 7. **Investidores (`/investidores`)**: gráfico do preço da ação por jogada; cartões com receita, resultado líquido, quota e I&D da última jogada; tabela por jogada; vendas por segmento, de `rounds[].unitsBySegment` (quando houver dados); pontuação ESG por jogada (`reputacao`); posição no ranking pelo preço da ação no fim de cada jogada ("1.º de 8").
+   - **Comunicados:** um por jogada com resultados, o mais recente primeiro, gerado só a partir dos dados: título "Resultados da jogada N"; uma frase com o preço da ação e a posição, a receita, o resultado líquido e a quota na Europa; e o resumo da estratégia dessa jogada (`rounds[].strategy`). Sem datas nem números escritos no código.
 8. **Quem somos (`/quem-somos`)**: a história verdadeira (`brand.origin` e `brand.originLine`); missão, visão, valores; declaração de posicionamento; "A nossa estratégia, jogada a jogada" (linha do tempo com o resumo de cada jogada, de `rounds[].strategy`, e os dados de mercado de `insights`); equipa só com os nomes que autorizarem (escondida enquanto `team` for `null`); QR code para abrir o site no telemóvel (escondido enquanto `site.url` for `null`).
+   - **Ano 5:** a linha do tempo da estratégia acaba num bloco "Ano 5", lido de `nextYear` no ficheiro de dados (secção 6), escondido enquanto for `null`.
 9. **Apoio (`/apoio`)**: perguntas frequentes sobre reparações, reciclagem, entregas e a loja de demonstração, coerentes com a secção 7. Entregas: "Loja de demonstração: não há entregas."
-10. **404** com a identidade da marca.
+10. **Privacidade (`/privacidade`)**, ligada no rodapé, com este conteúdo (a forma pode mudar, o conteúdo não):
+    - A Shifted não recolhe dados pessoais, e este site também não.
+    - Não usamos cookies, analytics nem serviços de terceiros, e o site não faz pedidos a outros servidores.
+    - O teu browser guarda só o carrinho da loja de demonstração e a escolha de tema (`localStorage`) e, durante a visita, o modo apresentação (`sessionStorage`). Nada disto sai do teu dispositivo, e podes apagá-lo nas definições do browser.
+    - Como em qualquer site, o alojamento pode registar dados técnicos dos pedidos, como o endereço IP, por segurança e funcionamento. Não os usamos.
+    - A loja é de demonstração: não pedimos nome, email, morada nem dados de pagamento.
+    - A Shifted é um projeto académico da UC de Marketing da ESGHT, Universidade do Algarve, no simulador CESIM Marketing (com ligação para Quem somos).
+11. **404** com a identidade da marca.
 
-**Modo apresentação:** com `?apresentacao=1`, tema claro forçado, letra maior, animações curtas e navegação por teclado (setas para avançar entre as secções do Início).
+**Etiqueta "Novo":** nos modelos cujo `launchedIn` é a última jogada com estratégia decidida em `rounds` (hoje, o Core e o Max), nos cartões e na página do modelo. Sai sozinha quando a jogada seguinte tiver estratégia.
+
+**Modo apresentação:** com `?apresentacao=1`, tema claro forçado, letra maior e navegação por teclado (setas para avançar entre as secções do Início). Não encurta as animações. É discreto: o aviso "Modo apresentação · Sair" aparece 4 segundos quando o modo liga e depois esconde-se; volta quando o rato vai ao canto inferior esquerdo, quando se carrega em Esc ou quando recebe o foco do teclado.
 
 ## 6. Dados (`src/data/shifted.ts`)
 
@@ -229,6 +240,9 @@ export const rounds: RoundData[] = [
   { id: 'J3', deadline: '2026-11-16', strategy: null, sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },
   { id: 'J4', deadline: '2026-11-23', strategy: null, sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },
 ];
+
+// E7: plano para o Ano 5, no fim da linha do tempo da estratégia em Quem somos; o bloco fica escondido enquanto for null (fica null por agora)
+export const nextYear: { title: string; points: string[] } | null = null;
 ```
 
 Fonte dos valores da J1: resultados do CESIM de 26/10/2026. A receita soma as vendas de telemóveis (77 331 mil €) e as reparações (4 316 mil €); a quota é de 137,6 mil telemóveis em 813,8 mil vendidos na Europa.
@@ -251,6 +265,7 @@ Unidades: receita, resultado e I&D em euros; quota em percentagem; preço da aç
    - **Parte 1, gama da J2 e resultados da J1.** O ficheiro de dados da secção 6 e o código que ele pede: índices acima de 100 (secção 4); reparabilidade por jogada (secção 5); linha Classic e módulo da câmara com três ou duas lentes (secção 3); cores novas e de reserva; slogan português sem ponto acrescentado, no Início, no rodapé e na imagem Open Graph (`npm run og`); textos que não dependem do número de modelos nem de linhas.
    - **Parte 2, dados vivos.** Onde estamos (mapa com seletor de jogada) e Investidores (gráficos), ligados ao ficheiro de dados. Hoje só a J1 tem resultados: as duas páginas ficam completas com uma jogada e prontas para quatro.
 6. **E6, Acabamento e publicação.** Animações, acessibilidade, Lighthouse, modo apresentação, exportação estática. O site já está publicado na Vercel, com deploy automático a cada commit no main, para os números poderem ser atualizados editando `src/data/shifted.ts` no próprio GitHub. README com "Como atualizar os números depois de cada jogada" e "Como abrir o site sem internet" (`npx serve out`).
+7. **E7, Toque final.** A última etapa com código: o site tem de parecer o de uma empresa real, também no projetor. Modo apresentação discreto, que deixa de encurtar as animações; etiqueta "Novo"; comunicados em Investidores; bloco "Ano 5" em Quem somos (`nextYear`, escondido enquanto for `null`); página Privacidade (`/privacidade`), ligada no rodapé. Os pormenores estão nas secções 5 e 6. Verificação: build, lint e capturas de `/`, `/telemoveis`, uma página de produto, `/investidores`, `/quem-somos`, `/privacidade` e `/?apresentacao=1`; Lighthouse só em `/investidores` e `/privacidade`.
 
 **Se for preciso cortar, corta por esta ordem:** modo apresentação; comparador; seletor de cor; página Apoio (passa a uma secção curta em Quem somos). Nunca cortar: aviso académico, ficheiro de dados único, modo escuro, Início, catálogo e páginas de produto, Sustentabilidade, Onde estamos, Investidores, Quem somos, exportação estática.
 

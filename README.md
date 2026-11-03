@@ -48,7 +48,7 @@ Os exemplos são os valores reais da J1, que já estão no ficheiro: na jogada n
    unitsBySegment: { europa: { C: 6.11, NM: 65.81, SC: 8.37, E: 57.29 }, asia: null } },
    ```
    Preço da ação em euros; receita (vendas de telemóveis mais reparações), resultado líquido e I&D em euros; `rank` é a posição pelo preço da ação (1 a 8); vendas por segmento em **milhares** de unidades.
-2. **Resumo da estratégia**, no mesmo bloco, em `strategy: '…'` (para a jogada seguinte, quando a decidirem).
+2. **Resumo da estratégia**, no mesmo bloco, em `strategy: '…'` (para a jogada seguinte, quando a decidirem). A etiqueta "Novo" passa sozinha para os modelos lançados nessa jogada (`launchedIn`) e sai dos outros.
 3. **Mercados**, em `markets`, no `byRound` de cada mercado. Troca o `null` da jogada por um bloco como o da J1:
    ```ts
    byRound: { J1: { units: 137580, revenue: 81647000, marketShare: 16.9 }, J2: null, J3: null, J4: null },
@@ -64,6 +64,7 @@ Os exemplos são os valores reais da J1, que já estão no ficheiro: na jogada n
 7. **Preços, índices e características**, em `products`, quando mudarem numa jogada: `price: { europa: 569, asia: null }`, `performance`, `battery` e `features`.
 8. **Ásia**: quando entrarmos, em `markets.asia`, muda `status: 'planeado'` para `status: 'ativo'` e `since: null` para a jogada (`since: 'J3'`). Nos produtos que lá se vendem, junta `'asia'` a `markets` e o preço em `price.asia`.
 9. **Endereço e equipa**: `site.url` já tem o endereço público (é o do QR code em Quem somos). `team` fica `null` até haver nomes autorizados; depois, `[{ name: 'Nome Apelido' }, …]`.
+10. **Plano do Ano 5**, em `nextYear`, quando o decidirem: troca o `null` do fim por `{ title: 'Título do plano', points: ['Primeiro ponto.', 'Segundo ponto.'] }`. Aparece no fim da linha do tempo da estratégia, em Quem somos.
 
 ### Modelo novo
 
@@ -105,4 +106,6 @@ Abrir `out/index.html` com duplo clique não funciona (o browser bloqueia os fic
 
 ## Modo apresentação
 
-Com `?apresentacao=1` no fim do endereço: tema claro forçado, letra maior e animações curtas. No Início, as setas do teclado (ou Page Up / Page Down) passam de secção em secção. O modo mantém-se ao mudar de página, até carregar em **Sair**, no canto inferior esquerdo, ou fechar o separador.
+Com `?apresentacao=1` no fim do endereço: tema claro forçado e letra maior. No Início, as setas do teclado (ou Page Up / Page Down) passam de secção em secção. O modo mantém-se ao mudar de página, até carregar em **Sair** ou fechar o separador.
+
+O aviso "Modo apresentação · Sair" aparece 4 segundos e depois esconde-se, para não ficar no projetor. Volta quando levas o rato ao canto inferior esquerdo, quando carregas em Esc ou quando lá chegas com o Tab.

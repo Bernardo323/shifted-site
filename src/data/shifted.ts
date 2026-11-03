@@ -262,3 +262,7 @@ export const rounds: RoundData[] = [
   { id: 'J3', deadline: '2026-11-16', strategy: null, sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },
   { id: 'J4', deadline: '2026-11-23', strategy: null, sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },
 ];
+
+// Plano para o Ano 5, no fim da linha do tempo da estratégia em Quem somos; o bloco fica escondido enquanto for null.
+// Para o preencher, troca o null do fim por { title: '…', points: ['…', '…'] }.
+export const nextYear: { title: string; points: string[] } | null = null;
