@@ -33,12 +33,14 @@ function describeRepairability(level: RepairabilityLevel) {
   const since = `Na ${roundName(repairabilitySince(level))}`;
   const text: Record<RepairabilityLevel, string> = {
     baixa: 'A reparabilidade e o suporte de software estão no nível mais baixo do simulador. É uma das coisas que ainda temos de melhorar, e preferimos dizê-lo com clareza.',
-    mediocre: `${since}, subimos a reparabilidade e o suporte de software para o ${label} do simulador (medíocre). Ainda não é onde queremos estar, por isso continua nesta lista.`,
+    mediocre: `${since}, subimos a reparabilidade e o suporte de software para o ${label} do simulador (medíocre). Ainda não é onde queremos estar.`,
     substancial: `${since}, subimos a reparabilidade e o suporte de software para o ${label} do simulador (substancial). Continuamos a trabalhar para chegar ao nível mais alto.`,
     elevada: 'A reparabilidade e o suporte de software estão no nível mais alto do simulador.',
   };
   const top = level === esg.repairabilityLevels[esg.repairabilityLevels.length - 1];
-  return { level, label, top, title: top ? 'Reparabilidade' : 'O que ainda temos de melhorar', text: text[level] };
+  // Só na lista "O que ainda temos de melhorar" (Sustentabilidade)
+  const listText = level === 'mediocre' ? text[level].replace(/\.$/, ', por isso continua nesta lista.') : text[level];
+  return { level, label, top, title: top ? 'Reparabilidade' : 'O que ainda temos de melhorar', text: text[level], listText };
 }
 
 // null enquanto nenhuma jogada tiver nível: a interface mostra "Em breve" ou esconde o bloco

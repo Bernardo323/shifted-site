@@ -135,7 +135,7 @@ export default function SustentabilidadePage() {
             {repairability && !repairability.top && (
               <li className="card p-6 md:p-8">
                 <div className="flex items-center gap-4"><Tile icon="wrench" /><h3 className="t-h3">Reparabilidade e suporte de software</h3></div>
-                <p className="mt-4 text-muted">{repairability.text}</p>
+                <p className="mt-4 text-muted">{repairability.listText}</p>
               </li>
             )}
             {scores && latestEsgRound && (

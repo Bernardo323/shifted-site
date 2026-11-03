@@ -125,7 +125,7 @@ export const brand = {
   mission: 'Pôr desempenho de topo nas mãos de quem vive a tecnologia e dita tendências, com uma cadeia de fornecimento responsável e políticas justas para as pessoas.',
   vision: 'Ser a marca premium que mostra que desempenho e responsabilidade cabem no mesmo telemóvel: primeiro na Europa, depois na Ásia.',
   values: ['Desempenho sem atalhos', 'Fornecedores exigentes', 'Respeito pelas pessoas', 'Privacidade', 'Transparência'],
-  positioning: 'Para quem exige desempenho de topo e um design que se nota, a Shifted é a marca premium que junta tecnologia de ponta a um fornecedor de referência em qualidade e sustentabilidade e a políticas laborais exigentes.',
+  positioning: 'Para quem exige desempenho de topo e valoriza o design, a Shifted é a marca premium que junta tecnologia de ponta a um fornecedor de referência em qualidade e sustentabilidade e a políticas laborais exigentes.',
 };
 
 export const featureCopy: Record<FeatureId, string> = {
@@ -220,7 +220,7 @@ export const markets: Record<MarketId, {
   name: string;
   status: 'ativo' | 'planeado';
   since: Round | null;
-  countries: string[];           // códigos ISO 3166 numéricos, como no world-atlas
+  countries: string[];           // códigos ISO 3166 numéricos, como no world-atlas; o Kosovo, sem código, vai pelo nome do mapa
   byRound: Record<Round, RoundMetrics | null>;
 }> = {
   europa: {
@@ -231,8 +231,8 @@ export const markets: Record<MarketId, {
       '442', '470', '528', '616', '620', '642', '703', '705', '724', '752',
       // Reino Unido, Noruega, Islândia, Suíça
       '826', '578', '352', '756',
-      // Balcãs Ocidentais (o Kosovo não tem código numérico: identifica-se pelo nome no mapa, E5)
-      '008', '070', '499', '807', '688',
+      // Balcãs Ocidentais (o Kosovo não tem código numérico: identifica-se pelo nome no mapa)
+      '008', '070', '499', '807', '688', 'Kosovo',
     ],
     byRound: { J1: { units: 137580, revenue: 81647000, marketShare: 16.9 }, J2: null, J3: null, J4: null },
   },

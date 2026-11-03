@@ -12,6 +12,9 @@ export function formatNumber(value: number, digits = 0): string {
 
 export const formatEuro = (value: number, digits = 0) => `${formatNumber(value, digits)} €`;
 
+// "81,6 M€" (cartões; as tabelas mostram o valor por extenso)
+export const formatMillions = (value: number) => `${formatNumber(value / 1e6, 1)} M€`;
+
 export const formatPercent = (value: number, digits = 1) => `${formatNumber(value, digits)}%`;
 
 export const formatStars = (value: number) => `${formatNumber(value, Number.isInteger(value) ? 0 : 1)}★`;
