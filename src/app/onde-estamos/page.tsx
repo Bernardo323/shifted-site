@@ -8,5 +8,5 @@ const text = 'O mapa dos mercados onde vendemos e dos que vêm a seguir, com as 
 export const metadata = pageMetadata('Onde estamos', text, '/onde-estamos');
 
 export default function OndeEstamosPage() {
-  return <ComingSoon title="Onde estamos" text={`${text} Os primeiros números chegam com os resultados da ${roundName(rounds[0].id)}.`} />;
+  return <ComingSoon title="Onde estamos" text={rounds.some((round) => round.revenue !== null) ? text : `${text} Os primeiros números chegam com os resultados da ${roundName(rounds[0].id)}.`} />;
 }

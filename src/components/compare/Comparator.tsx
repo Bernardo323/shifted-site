@@ -3,12 +3,12 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
-import { esg, featureCopy, indexScale, markets, products, type FeatureId, type Product } from '@/data/shifted';
+import { esg, featureCopy, markets, products, type FeatureId, type Product } from '@/data/shifted';
 import { recycling, repairability, repairService } from '@/lib/esg-copy';
 import { formatNumber } from '@/lib/format';
 import { levelLabel } from '@/lib/levels';
 import { MIN_COLUMNS, maxColumns, parseSelection } from '@/lib/compare';
-import { getProduct, marketIds, productHref, productSegments, productsByPerformance, shortName } from '@/lib/products';
+import { getProduct, indexShare, lensCount, marketIds, productHref, productSegments, productsByPerformance, shortName } from '@/lib/products';
 import { Icon } from '../Icon';
 import { PhoneRender } from '../PhoneRender';
 import { Price } from '../Price';
@@ -24,10 +24,10 @@ const indexRow = (label: string, pick: (product: Product) => number): Row => ({
   key: (product) => String(pick(product)),
   cell: (product) => (
     <>
-      <IndexValue value={pick(product)} className="text-2xl font-bold" scaleClassName="text-sm" />
+      <IndexValue value={pick(product)} className="text-2xl font-bold" />
       <span aria-hidden="true" className="mt-2 block h-1.5 max-w-40 rounded-full bg-surface-2 ring-1 ring-line">
         <span className="block h-full rounded-full bg-(--line-accent-ink)"
-          style={{ width: `${((pick(product) - indexScale.min) / (indexScale.max - indexScale.min)) * 100}%` }} />
+          style={{ width: `${indexShare(pick(product)) * 100}%` }} />
       </span>
     </>
   ),
@@ -84,7 +84,12 @@ const GROUPS: Group[] = [
         cell: () => <><Stars value={esg.supplier.qualityStars} /> qualidade<br /><Stars value={esg.supplier.sustainabilityStars} /> sustentabilidade</>,
       },
       { label: 'Reciclagem', shared: true, key: () => recycling.label, cell: () => recycling.text },
-      { label: 'Reparações', shared: true, key: () => repairService.label + repairability.label, cell: () => <>{repairService.text} Reparabilidade e suporte de software: {repairability.label.toLowerCase()}.</> },
+      {
+        label: 'Reparações',
+        shared: true,
+        key: () => repairService.label + (repairability?.label ?? ''),
+        cell: () => <>{repairService.text}{repairability && <> Reparabilidade e suporte de software: {repairability.label} do simulador.</>}</>,
+      },
     ],
   },
   {
@@ -145,7 +150,7 @@ export function Comparator({ selected = parseSelection(null), interactive = fals
         )}
       </div>
 
-      <div role="region" aria-labelledby="tabela-legenda" tabIndex={0} className="compare-scroll mt-6 overflow-x-auto rounded-3xl border border-line bg-surface">
+      <div role="region" aria-labelledby="tabela-legenda" tabIndex={0} className="compare-scroll relative mt-6 overflow-x-auto rounded-3xl border border-line bg-surface">
         <table className={`w-full table-fixed border-collapse text-left text-sm sm:text-base ${columns > MIN_COLUMNS ? 'min-w-[600px]' : ''}`}>
           <caption id="tabela-legenda" className="sr-only">Comparação de {chosen.map((product) => product.name).join(', ')}</caption>
           <colgroup>
@@ -180,7 +185,7 @@ export function Comparator({ selected = parseSelection(null), interactive = fals
               {chosen.map((product, column) => (
                 <th key={product.id} scope="col" data-line={product.line.toLowerCase()} className="px-3 pb-5 pt-2 align-top sm:px-5">
                   <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                    <PhoneRender line={product.line} color={product.colors[0].render} side="back" uid={`comparar-${column}-${product.id}`}
+                    <PhoneRender line={product.line} lenses={lensCount(product)} color={product.colors[0].render} side="back" uid={`comparar-${column}-${product.id}`}
                       shadow={false} className="h-24 w-auto shrink-0 sm:h-28" />
                     <span>
                       <span className="t-label block text-(--line-accent-ink)">Linha {product.line}</span>
@@ -220,7 +225,7 @@ export function Comparator({ selected = parseSelection(null), interactive = fals
           )}
         </table>
       </div>
-      <p className="mt-4 text-sm text-muted">Índices do simulador CESIM, de {formatNumber(indexScale.min)} a {formatNumber(indexScale.max)}. Os níveis resumem esses índices.</p>
+      <p className="mt-4 text-sm text-muted">Índices do simulador CESIM. O máximo possível sobe com o investimento em I&amp;D.</p>
     </div>
   );
 }

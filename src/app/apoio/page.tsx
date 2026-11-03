@@ -15,7 +15,7 @@ const FAQ: AccordionItem[] = [
   {
     id: 'reparacoes',
     question: 'Posso reparar o meu Shifted?',
-    answer: <p>{repairService.text} {repairability.text}</p>,
+    answer: <p>{repairService.text}{repairability && ` ${repairability.text}`}</p>,
   },
   {
     id: 'reciclagem',

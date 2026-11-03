@@ -11,7 +11,7 @@ export function Footer() {
         <div>
           <Logo className="h-8 w-auto" title="Shifted" />
           <p lang="en" className="mt-5 font-bold">{brand.slogan.en}</p>
-          <p className="text-muted">{brand.slogan.pt}.</p>
+          <p className="text-muted">{brand.slogan.pt}</p>
         </div>
         <nav aria-label="Rodapé">
           <ul className="grid gap-1 sm:grid-cols-2 md:grid-cols-1">

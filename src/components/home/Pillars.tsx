@@ -1,6 +1,6 @@
 import { segments } from '@/data/shifted';
 import { levelLabel } from '@/lib/levels';
-import { lines, topProduct } from '@/lib/products';
+import { topProduct } from '@/lib/products';
 import { Icon, type IconName } from '../Icon';
 
 // Frase de cliente do segmento Na moda, para continuar a frase do pilar ("…desenhada para quem dita tendências.")
@@ -21,7 +21,7 @@ export function Pillars() {
     {
       icon: 'diagonal',
       title: 'Design que se nota',
-      text: `As linhas ${lines.join(' e ')} partilham a mesma costura diagonal: a mudança, desenhada${trendsetters ? ` ${trendsetters.charAt(0).toLowerCase()}${trendsetters.slice(1)}` : ''}.`,
+      text: `Todos os nossos telemóveis partilham a mesma costura diagonal: a mudança, desenhada${trendsetters ? ` ${trendsetters.charAt(0).toLowerCase()}${trendsetters.slice(1)}` : ''}.`,
     },
   ];
 

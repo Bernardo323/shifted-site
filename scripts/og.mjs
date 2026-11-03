@@ -32,7 +32,7 @@ small{position:absolute;left:84px;bottom:56px;font-size:20px;color:#C8B5D1}
 <main>
 <svg class="logo" viewBox="-1 -79 456 86"><g transform="translate(-15.5 -76.8) scale(.84)" fill="none" stroke-width="${logo.symbol.strokeWidth}"><path d="${logo.symbol.top}" stroke="#FF8A6B"/><path d="${logo.symbol.bottom}" stroke="#F8EFF4"/></g><path d="${logo.wordmark.d}" fill="#F8EFF4" transform="translate(65.6 0)"/></svg>
 <h1 lang="en">${first}<span>${second}</span></h1>
-<p>${brand.slogan.pt}.</p>
+<p>${brand.slogan.pt}</p>
 </main>
 <small>Projeto académico · ESGHT/UAlg · simulador CESIM Marketing · Loja de demonstração</small>
 </body></html>`;

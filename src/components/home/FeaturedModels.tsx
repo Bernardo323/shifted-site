@@ -9,7 +9,7 @@ export function FeaturedModels() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 id="modelos-titulo" className="t-h2">Os nossos telemóveis</h2>
-          <p className="t-lead mt-3 max-w-[48ch] text-muted">Desempenho de topo, em linhas com personalidade própria.</p>
+          <p className="t-lead mt-3 max-w-[48ch] text-muted">Desempenho de topo, com um papel claro para cada modelo.</p>
         </div>
         <ButtonLink href="/telemoveis" variant="text">
           Ver todos e comparar <Icon name="arrow" className="size-5" />

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { esg, featureCopy, indexScale, markets, type Product } from '@/data/shifted';
+import { esg, featureCopy, markets, type Product } from '@/data/shifted';
 import { recycling, repairability, repairService } from '@/lib/esg-copy';
 import { formatNumber } from '@/lib/format';
 import { levelLabel } from '@/lib/levels';
@@ -25,7 +25,7 @@ export function SpecPanel({ product }: { product: Product }) {
   ];
   const right: Reading[] = [
     { label: 'Reciclagem', value: recycling.label },
-    { label: 'Reparabilidade', value: repairability.label, note: repairService.label },
+    { label: 'Reparabilidade', value: repairability?.label ?? 'Em breve', note: repairService.label },
     { label: 'Mercados', value: product.markets.map((id) => markets[id].name).join(', ') },
     { label: 'Preço', value: <Price value={shopPrice(product)} />, note: `Na ${markets[shopMarket].name}` },
   ];
@@ -53,7 +53,7 @@ export function SpecPanel({ product }: { product: Product }) {
           </div>
 
           <p className="mt-10 border-t border-(--on-line)/20 pt-5 text-sm text-(--on-line-muted)">
-            Índices do simulador CESIM, de {formatNumber(indexScale.min)} a {formatNumber(indexScale.max)}.
+            Índices do simulador CESIM. O máximo possível sobe com o investimento em I&amp;D.
           </p>
         </div>
       </div>

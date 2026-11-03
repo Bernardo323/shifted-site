@@ -8,5 +8,5 @@ const text = 'O preço da ação, a receita, o resultado e a quota de mercado da
 export const metadata = pageMetadata('Investidores', text, '/investidores');
 
 export default function InvestidoresPage() {
-  return <ComingSoon title="Investidores" text={`${text} Os primeiros números chegam com os resultados da ${roundName(rounds[0].id)}.`} />;
+  return <ComingSoon title="Investidores" text={rounds.some((round) => round.revenue !== null) ? text : `${text} Os primeiros números chegam com os resultados da ${roundName(rounds[0].id)}.`} />;
 }

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { shop, type Product } from '@/data/shifted';
 import { addItem, useCartItems } from '@/lib/cart';
 import { plural } from '@/lib/format';
-import { compareHref, getColor, shopPrice } from '@/lib/products';
+import { compareHref, getColor, lensCount, shopPrice } from '@/lib/products';
 import { ButtonLink } from '../Button';
 import { useCartDrawer } from '../cart/CartProvider';
 import { Icon } from '../Icon';
@@ -61,7 +61,7 @@ export function ProductHero({ product }: { product: Product }) {
               <polygon points="0,78 100,40 100,41 0,79" style={{ fill: 'var(--line-accent)' }} opacity=".45" />
             </svg>
             <div key={side} className="fade-in relative grid h-[90%] place-items-center">
-              <PhoneRender line={product.line} color={color.render} side={side} uid={`produto-${side}`} className="h-full w-auto" />
+              <PhoneRender line={product.line} lenses={lensCount(product)} color={color.render} side={side} uid={`produto-${side}`} className="h-full w-auto" />
             </div>
             <p className="absolute bottom-3 right-4 rounded-full bg-bg/80 px-2 py-0.5 text-xs text-muted">Render ilustrativo</p>
           </div>
