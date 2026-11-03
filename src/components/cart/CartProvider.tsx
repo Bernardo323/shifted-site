@@ -5,7 +5,7 @@ import { createContext, useContext, useRef, useState, type ReactNode } from 'rea
 import { shop } from '@/data/shifted';
 import { cartCount, removeItem, resolveItems, setQuantity, useCartItems } from '@/lib/cart';
 import { formatEuro, plural } from '@/lib/format';
-import { productHref } from '@/lib/products';
+import { lensCount, productHref } from '@/lib/products';
 import { ButtonLink } from '../Button';
 import { Dialog } from '../Dialog';
 import { Icon } from '../Icon';
@@ -72,7 +72,7 @@ function CartContents({ onClose, onCheckout }: { onClose: () => void; onCheckout
               return (
                 <li key={`${product.id}-${color.id}`} className="flex gap-4 py-5">
                   <div className="h-24 w-12 shrink-0">
-                    <PhoneRender line={product.line} color={color.render} side="back" uid={`carrinho-${product.id}-${color.id}`}
+                    <PhoneRender line={product.line} lenses={lensCount(product)} color={color.render} side="back" uid={`carrinho-${product.id}-${color.id}`}
                       shadow={false} className="h-full w-auto" />
                   </div>
                   <div className="min-w-0 flex-1">

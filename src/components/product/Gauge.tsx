@@ -1,10 +1,13 @@
 import { indexScale } from '@/data/shifted';
+import { indexMax, indexShare } from '@/lib/products';
 import { IndexValue } from './IndexValue';
 
 // Mostrador em arco (270°) com marcas de escala, nas cores da subpaleta da linha.
+// A escala vem da gama (indexMax): uma marca grande a cada `indexScale.step` e quatro pequenas entre elas.
 const START = 135;
 const SWEEP = 270;
-const DIVISIONS = 10;
+const MINOR = 5;
+const DIVISIONS = ((indexMax - indexScale.min) / indexScale.step) * MINOR;
 const C = 100;
 const R = 74;
 
@@ -15,10 +18,9 @@ const xy = (deg: number, radius: number) => {
 const arc = (from: number, to: number) => `M ${xy(from, R).join(' ')} A ${R} ${R} 0 ${to - from > 180 ? 1 : 0} 1 ${xy(to, R).join(' ')}`;
 
 export function Gauge({ title, value, level }: { title: string; value: number; level: string }) {
-  const share = Math.min(Math.max((value - indexScale.min) / (indexScale.max - indexScale.min), 0), 1);
-  const end = START + SWEEP * share;
+  const end = START + SWEEP * indexShare(value);
   const [endX, endY] = xy(end, R);
-  const ticks = Array.from({ length: DIVISIONS + 1 }, (_, i) => ({ angle: START + (SWEEP * i) / DIVISIONS, major: i % (DIVISIONS / 2) === 0 }));
+  const ticks = Array.from({ length: DIVISIONS + 1 }, (_, i) => ({ angle: START + (SWEEP * i) / DIVISIONS, major: i % MINOR === 0 }));
 
   return (
     <figure className="flex flex-col items-center text-center">

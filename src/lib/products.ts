@@ -1,11 +1,22 @@
-import { brand, markets, products, segments, type MarketId, type Product, type ProductColor } from '@/data/shifted';
+import { brand, indexScale, markets, products, segments, type MarketId, type Product, type ProductColor } from '@/data/shifted';
 
 // O modelo de topo é o de maior desempenho; o preço nunca decide "melhor".
 export const productsByPerformance: Product[] = [...products].sort((a, b) => b.performance - a.performance);
 
 export const topProduct: Product = productsByPerformance[0];
 
-export const lines = [...new Set(products.map((product) => product.line))];
+// Escala dos índices: do mínimo ao primeiro múltiplo de `indexScale.step` acima do índice mais alto da gama (SPEC, secção 4)
+const highestIndex = Math.max(...products.flatMap((product) => [product.performance, product.battery]));
+export const indexMax = (Math.floor(highestIndex / indexScale.step) + 1) * indexScale.step;
+
+// Posição de um índice na escala, de 0 a 1 (mostrador e barras do comparador)
+export const indexShare = (value: number) => Math.min(Math.max((value - indexScale.min) / (indexMax - indexScale.min), 0), 1);
+
+// Grelhas de cartões: três colunas no ecrã largo, menos com 2 ou 4 modelos (ficam 2 + 2 em vez de 3 + 1)
+export const threeColumns = (count: number) => count === 3 || count > 4;
+
+// Três lentes nos modelos com a característica Câmara, duas nos outros (SPEC, secção 3)
+export const lensCount = (product: Product) => (product.features.includes('camara') ? 3 : 2);
 
 export const marketIds = Object.keys(markets) as MarketId[];
 

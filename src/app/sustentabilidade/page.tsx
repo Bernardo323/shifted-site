@@ -4,7 +4,7 @@ import { Icon } from '@/components/Icon';
 import { LinePanel } from '@/components/LinePanel';
 import { Section, Tile } from '@/components/Section';
 import { Stars } from '@/components/Stars';
-import { certificationText, latestCertification, latestEsgRound, latestScores, scoreRatio, scoreScaleNote, scoreText } from '@/lib/esg';
+import { certificationText, latestCertification, latestEsgRound, latestScores, scoreRatio, scoreScaleNote, scoreText, scoreValue } from '@/lib/esg';
 import { CERTIFICATION_LABEL, ESG_COMPONENTS, LABOR_POLICY_COPY, PERSONAL_DATA, recycling, repairability } from '@/lib/esg-copy';
 import { formatNumber } from '@/lib/format';
 import { pageMetadata } from '@/lib/metadata';
@@ -78,7 +78,7 @@ export default function SustentabilidadePage() {
             <LinePanel className="px-6 pb-28 pt-10 md:px-12 md:py-14">
               <p className="t-label text-(--line-accent)">Pontuação ESG · {capitalize(roundName(latestEsgRound))}</p>
               <p className="mt-4">
-                <span className="t-metric">{formatNumber(scores.reputacao, 1)}</span>
+                <span className="t-metric">{scoreValue(scores.reputacao)}</span>
                 <span className="t-h3 ml-2 font-bold">de {formatNumber(esg.scoreScale.max)}</span>
               </p>
               <p className="mt-4 max-w-[30ch] text-(--on-line-muted)">{scoreScaleNote}</p>
@@ -128,11 +128,11 @@ export default function SustentabilidadePage() {
         )}
       </Section>
 
-      {(esg.repairability !== 'alta' || scores) && (
+      {((repairability && !repairability.top) || scores) && (
         <Section id="melhorar" title="O que ainda temos de melhorar" className="pt-0 md:pt-0"
           intro="A transparência é um dos nossos valores. Por isso também te mostramos onde ainda ficamos aquém.">
           <ul className="grid gap-4 md:grid-cols-2">
-            {esg.repairability !== 'alta' && (
+            {repairability && !repairability.top && (
               <li className="card p-6 md:p-8">
                 <div className="flex items-center gap-4"><Tile icon="wrench" /><h3 className="t-h3">Reparabilidade e suporte de software</h3></div>
                 <p className="mt-4 text-muted">{repairability.text}</p>

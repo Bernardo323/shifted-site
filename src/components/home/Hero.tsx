@@ -1,6 +1,6 @@
 import { brand } from '@/data/shifted';
 import { levelLabel } from '@/lib/levels';
-import { productHref, topProduct } from '@/lib/products';
+import { lensCount, productHref, topProduct } from '@/lib/products';
 import { ButtonLink } from '../Button';
 import { PhoneRender } from '../PhoneRender';
 
@@ -24,7 +24,7 @@ export function Hero() {
         <h1 id="hero-titulo" lang="en" className="t-slogan mt-6">
           {first} {second && <span className="brand-gradient block pb-[0.08em]">{second}</span>}
         </h1>
-        <p className="t-lead mt-5 font-semibold">{brand.slogan.pt}.</p>
+        <p className="t-lead mt-5 font-semibold">{brand.slogan.pt}</p>
         <p className="mt-2 max-w-[44ch] text-muted">{product.tagline}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <ButtonLink href={productHref(product)}>Ver o {product.name}</ButtonLink>
@@ -41,10 +41,10 @@ export function Hero() {
         {/* A parte de baixo dos telemóveis esbate-se: o corte é intencional */}
         <div className="hero-fade absolute inset-x-0 -top-8 bottom-0 pt-8">
           <div className="slide-from-left absolute left-[17%] top-[calc(9%+2rem)] w-[36%]">
-            <PhoneRender line={product.line} color={color} side="back" uid="hero-traseira" shadow={false} className="w-full -rotate-10 drop-shadow-2xl" />
+            <PhoneRender line={product.line} lenses={lensCount(product)} color={color} side="back" uid="hero-traseira" shadow={false} className="w-full -rotate-10 drop-shadow-2xl" />
           </div>
           <div className="slide-from-right absolute left-[46%] top-[calc(3%+2rem)] w-[36%]">
-            <PhoneRender line={product.line} color={color} side="front" uid="hero-frente" shadow={false} className="w-full rotate-10 drop-shadow-2xl" />
+            <PhoneRender line={product.line} lenses={lensCount(product)} color={color} side="front" uid="hero-frente" shadow={false} className="w-full rotate-10 drop-shadow-2xl" />
           </div>
         </div>
         <p className="absolute bottom-3 right-4 z-10 rounded-full bg-bg/80 px-2 py-0.5 text-xs text-muted">Render ilustrativo</p>

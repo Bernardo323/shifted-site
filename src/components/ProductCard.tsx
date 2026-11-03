@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { MarketId, Product } from '@/data/shifted';
-import { compareHref, productHref } from '@/lib/products';
+import { compareHref, lensCount, productHref } from '@/lib/products';
 import { ButtonLink } from './Button';
 import { LineBackdrop } from './home/LineBackdrop';
 import { Level } from './Level';
@@ -21,7 +21,7 @@ export function ProductCard({ product, market, uid }: ProductCardProps) {
     <article data-line={product.line.toLowerCase()} className="card flex h-full flex-col overflow-hidden">
       <div className="relative h-[clamp(260px,26vw,360px)] overflow-hidden">
         <LineBackdrop />
-        <PhoneRender line={product.line} color={color.render} side="back" uid={uid} shadow={false}
+        <PhoneRender line={product.line} lenses={lensCount(product)} color={color.render} side="back" uid={uid} shadow={false}
           className="absolute left-1/2 top-[11%] w-[min(46%,210px)] -translate-x-1/2 -rotate-8 drop-shadow-2xl" />
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6 md:p-8">

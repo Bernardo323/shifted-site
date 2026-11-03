@@ -4,6 +4,7 @@ import paths from './logo-paths.json';
 
 type PhoneRenderProps = {
   line: Line;
+  lenses: LensCount;            // 3 com a característica Câmara, 2 sem ela (lensCount em lib/products)
   color: PhoneColors;           // cor escolhida (products[].colors[].render)
   side: 'back' | 'front';
   uid: string;                  // prefixo único para os ids do SVG
@@ -13,8 +14,8 @@ type PhoneRenderProps = {
 
 // Render próprio em SVG (sem 3D, nunca desmontado). Luz de cima à esquerda.
 // O corpo vem da cor escolhida; o fundo de ecrã vem de [data-line] em globals.css.
-// Costura diagonal em todas as linhas; o módulo da câmara segue lineDesigns (vertical ou horizontal).
-export function PhoneRender({ line, color, side, uid, shadow = true, className }: PhoneRenderProps) {
+// Costura diagonal em todas as linhas; o módulo da câmara segue lineDesigns (horizontal, vertical ou compacto).
+export function PhoneRender({ line, lenses, color, side, uid, shadow = true, className }: PhoneRenderProps) {
   const id = (name: string) => `${uid}-${name}`;
   const url = (name: string) => `url(#${id(name)})`;
   const vars = {
@@ -122,13 +123,7 @@ export function PhoneRender({ line, color, side, uid, shadow = true, className }
             <rect x="96" y="-300" width="30" height="1400" transform="rotate(32 120 260)" fill={url('glare')} opacity=".7" />
           </g>
           <rect x="26.5" y="21.5" width="307" height="677" rx="49.5" fill="none" stroke="#000" strokeOpacity=".3" />
-          {lineDesigns[line].camera === 'vertical' ? (
-            <CameraModule uid={uid} x={50} y={46} width={136} height={218} radius={46}
-              lenses={[[118, 116], [118, 196]]} flash={[164, 156]} />
-          ) : (
-            <CameraModule uid={uid} x={42} y={42} width={276} height={120} radius={44}
-              lenses={[[104, 102], [192, 102]]} flash={[266, 102]} />
-          )}
+          <CameraModule uid={uid} {...CAMERAS[lineDesigns[line].camera][lenses]} />
         </>
       ) : (
         <>
@@ -174,15 +169,35 @@ function Symbol({ x, y, scale }: { x: number; y: number; scale: number }) {
   );
 }
 
-type CameraModuleProps = {
-  uid: string;
+type LensCount = 2 | 3;
+type CameraLayout = {
   x: number; y: number; width: number; height: number; radius: number;
   lenses: [number, number][];
+  lensScale?: number;           // as três lentes encolhem um pouco para caberem no mesmo módulo
   flash: [number, number];
 };
 
+// Geometria do módulo por desenho de linha (lineDesigns) e por número de lentes
+const CAMERAS: Record<(typeof lineDesigns)[Line]['camera'], Record<LensCount, CameraLayout>> = {
+  horizontal: {
+    2: { x: 42, y: 42, width: 276, height: 120, radius: 44, lenses: [[104, 102], [192, 102]], flash: [266, 102] },
+    3: { x: 42, y: 42, width: 276, height: 120, radius: 44, lenses: [[94, 102], [166, 102], [238, 102]], lensScale: 0.84, flash: [289, 102] },
+  },
+  vertical: {
+    2: { x: 50, y: 46, width: 136, height: 218, radius: 46, lenses: [[118, 116], [118, 196]], flash: [164, 156] },
+    3: { x: 50, y: 46, width: 136, height: 248, radius: 46, lenses: [[112, 99], [112, 170], [112, 241]], lensScale: 0.84, flash: [163, 170] },
+  },
+  // Compacto e quadrado (Classic): lentes em L com o flash no canto que sobra, ou em diagonal quando são duas
+  compacta: {
+    2: { x: 46, y: 46, width: 160, height: 160, radius: 42, lenses: [[92, 92], [160, 160]], lensScale: 0.8, flash: [160, 92] },
+    3: { x: 46, y: 46, width: 160, height: 160, radius: 42, lenses: [[92, 92], [160, 92], [92, 160]], lensScale: 0.8, flash: [160, 160] },
+  },
+};
+
+type CameraModuleProps = CameraLayout & { uid: string };
+
 // Moldura metálica em relevo com o vidro do módulo encaixado (sombra interior)
-function CameraModule({ uid, x, y, width, height, radius, lenses, flash }: CameraModuleProps) {
+function CameraModule({ uid, x, y, width, height, radius, lenses, lensScale = 1, flash }: CameraModuleProps) {
   const url = (name: string) => `url(#${uid}-${name})`;
   const inset = 5;
   return (
@@ -194,7 +209,7 @@ function CameraModule({ uid, x, y, width, height, radius, lenses, flash }: Camer
       <rect x={x + inset} y={y + inset} width={width - inset * 2} height={height - inset * 2} rx={radius - inset}
         style={{ fill: 'var(--ph-module)' }} filter={url('inner')} />
       <rect x={x + inset} y={y + inset} width={width - inset * 2} height={height - inset * 2} rx={radius - inset} fill={url('shade')} />
-      {lenses.map(([cx, cy]) => <Lens key={`${cx}-${cy}`} cx={cx} cy={cy} uid={uid} />)}
+      {lenses.map(([cx, cy]) => <Lens key={`${cx}-${cy}`} cx={cx} cy={cy} scale={lensScale} uid={uid} />)}
       <circle cx={flash[0]} cy={flash[1]} r="8" fill={url('flash')} />
       <circle cx={flash[0]} cy={flash[1]} r="8" fill="none" stroke="#000" strokeOpacity=".35" strokeWidth="1.5" />
     </g>
@@ -202,10 +217,10 @@ function CameraModule({ uid, x, y, width, height, radius, lenses, flash }: Camer
 }
 
 // Lente: anel metálico, anéis concêntricos e reflexo no vidro
-function Lens({ cx, cy, uid }: { cx: number; cy: number; uid: string }) {
+function Lens({ cx, cy, scale, uid }: { cx: number; cy: number; scale: number; uid: string }) {
   const url = (name: string) => `url(#${uid}-${name})`;
   return (
-    <g transform={`translate(${cx} ${cy})`}>
+    <g transform={`translate(${cx} ${cy}) scale(${scale})`}>
       <circle r="36" style={{ fill: 'var(--ph-ring)' }} />
       <circle r="36" fill={url('metal')} />
       <circle r="35.2" fill="none" stroke={url('edge')} strokeWidth="1.4" />

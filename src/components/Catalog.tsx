@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { markets, type MarketId } from '@/data/shifted';
 import { plural } from '@/lib/format';
-import { marketIds, productsByPerformance, shopMarket } from '@/lib/products';
+import { marketIds, productsByPerformance, shopMarket, threeColumns } from '@/lib/products';
 import { ButtonLink } from './Button';
 import { ProductCard } from './ProductCard';
 import { RadioGroup } from './RadioGroup';
@@ -27,7 +27,7 @@ export function Catalog() {
       </div>
 
       {list.length ? (
-        <ul className={`mt-8 grid gap-6 md:grid-cols-2 ${list.length > 2 ? 'xl:grid-cols-3' : ''}`}>
+        <ul className={`mt-8 grid gap-6 md:grid-cols-2 ${threeColumns(list.length) ? 'xl:grid-cols-3' : ''}`}>
           {list.map((product) => (
             <li key={product.id}><ProductCard product={product} market={market} uid={`catalogo-${product.id}`} /></li>
           ))}

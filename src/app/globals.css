@@ -75,7 +75,7 @@
   --glow-2: rgb(205 180 255 / 0.32);
 }
 
-/* ---------- Subpaletas das linhas (mesma costura diagonal nas duas) ----------
+/* ---------- Subpaletas das linhas (mesma costura diagonal em todas) ----------
    O corpo dos renders vem das cores de cada produto (shifted.ts); aqui fica o fundo de ecrã da linha. */
 [data-line="avant"] {
   --line-base: #4A2468;
@@ -101,11 +101,25 @@
   --ph-screen-seam: #FF8A6B;
 }
 
+[data-line="classic"] {
+  --line-base: #2F3A2C;
+  --line-base-2: #3E4B39;
+  --line-accent: #E2D3A6;
+  --on-line: #F5F2E8;
+  --line-accent-ink: #6A5A2B;
+  --on-line-muted: #CFCBB8;
+  --ph-screen: #1A2118;
+  --ph-screen-2: #3E4B39;
+  --ph-screen-seam: #E2D3A6;
+}
+
 :root[data-theme="dark"] [data-line="avant"] { --line-accent-ink: #CDB4FF; }
 :root[data-theme="dark"] [data-line="sport"] { --line-accent-ink: #FF9C82; }
+:root[data-theme="dark"] [data-line="classic"] { --line-accent-ink: #E2D3A6; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) [data-line="avant"] { --line-accent-ink: #CDB4FF; }
   :root:not([data-theme="light"]) [data-line="sport"] { --line-accent-ink: #FF9C82; }
+  :root:not([data-theme="light"]) [data-line="classic"] { --line-accent-ink: #E2D3A6; }
 }
 
 @theme inline {

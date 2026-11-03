@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { esg, featureCopy, lineDesigns, seamStory, type Product } from '@/data/shifted';
 import { recycling, repairability, repairService } from '@/lib/esg-copy';
 import { levelLabel, levelSteps } from '@/lib/levels';
-import { compareHref, productSegments, productsByPerformance, shopMarket } from '@/lib/products';
+import { compareHref, lensCount, productSegments, productsByPerformance, shopMarket, threeColumns } from '@/lib/products';
 import { ButtonLink } from '../Button';
 import { LineBackdrop } from '../home/LineBackdrop';
 import { featureIcon, Icon } from '../Icon';
@@ -101,7 +101,7 @@ export function Design({ product }: { product: Product }) {
             return (
               <div key={color.id} className="absolute left-1/2 top-[12%] w-[min(30%,190px)]"
                 style={{ transform: `translateX(calc(-50% + ${offset * 72}%)) rotate(${offset * 8}deg)`, zIndex: all.length - Math.abs(Math.round(offset * 2)) }}>
-                <PhoneRender line={product.line} color={color.render} side="back" uid={`design-${color.id}`} shadow={false} className="w-full drop-shadow-2xl" />
+                <PhoneRender line={product.line} lenses={lensCount(product)} color={color.render} side="back" uid={`design-${color.id}`} shadow={false} className="w-full drop-shadow-2xl" />
               </div>
             );
           })}
@@ -151,13 +151,15 @@ export function Responsibility({ product }: { product: Product }) {
             <div className="flex items-center gap-4"><Tile icon="wrench" /><h3 className="t-h3">Serviço de reparação</h3></div>
             <p className="mt-4 text-muted">{repairService.text}</p>
           </li>
-          <li className="card p-6 md:p-8">
-            <div className="flex items-center gap-4"><Tile icon="improve" /><h3 className="t-h3">{repairability.title}</h3></div>
-            <p className="mt-4 text-muted">{repairability.text}</p>
-            <ButtonLink href="/sustentabilidade" variant="text" className="mt-4">
-              Ver a nossa sustentabilidade <Icon name="arrow" className="size-5" />
-            </ButtonLink>
-          </li>
+          {repairability && (
+            <li className="card p-6 md:p-8">
+              <div className="flex items-center gap-4"><Tile icon="improve" /><h3 className="t-h3">{repairability.title}</h3></div>
+              <p className="mt-4 text-muted">{repairability.text}</p>
+              <ButtonLink href="/sustentabilidade" variant="text" className="mt-4">
+                Ver a nossa sustentabilidade <Icon name="arrow" className="size-5" />
+              </ButtonLink>
+            </li>
+          )}
         </ul>
       </section>
     </div>
@@ -175,7 +177,7 @@ export function OtherModels({ product }: { product: Product }) {
         <h2 id="outros-titulo" className="t-h2">{single ? 'O outro modelo' : 'Os outros modelos'}</h2>
         {!single && <ButtonLink href={compareHref(product.id)} variant="secondary">Comparar modelos</ButtonLink>}
       </div>
-      <ul className="mt-10 grid gap-6 md:grid-cols-2">
+      <ul className={`mt-10 grid gap-6 md:grid-cols-2 ${threeColumns(others.length) ? 'xl:grid-cols-3' : ''}`}>
         {others.map((other) => (
           <li key={other.id}><ProductCard product={other} market={shopMarket} uid={`outro-${other.id}`} /></li>
         ))}
@@ -183,7 +185,7 @@ export function OtherModels({ product }: { product: Product }) {
           <li className="card flex flex-col items-center justify-center gap-8 p-8 text-center md:p-12">
             <div className="flex items-end justify-center gap-4" aria-hidden="true">
               {[product, others[0]].map((item) => (
-                <PhoneRender key={item.id} line={item.line} color={item.colors[0].render} side="back" uid={`par-${item.id}`}
+                <PhoneRender key={item.id} line={item.line} lenses={lensCount(item)} color={item.colors[0].render} side="back" uid={`par-${item.id}`}
                   className="h-[clamp(200px,22vw,300px)] w-auto" />
               ))}
             </div>

@@ -11,8 +11,11 @@ export const latestEsgRound: Round | null =
 export const latestScores = latestEsgRound ? esg.scoresByRound[latestEsgRound] : null;
 export const latestCertification = latestEsgRound ? esg.certificationByRound[latestEsgRound] : null;
 
+// Pontuação com as casas decimais dos dados: "5,2" ou "5,99"
+export const scoreValue = (value: number) => formatNumber(value, Math.abs(value * 10 - Math.round(value * 10)) < 1e-9 ? 1 : 2);
+
 // "5,2 de 10"
-export const scoreText = (value: number) => `${formatNumber(value, 1)} de ${formatNumber(esg.scoreScale.max)}`;
+export const scoreText = (value: number) => `${scoreValue(value)} de ${formatNumber(esg.scoreScale.max)}`;
 
 // Largura da barra (0 a 1) na escala da avaliação externa
 export const scoreRatio = (value: number) =>
