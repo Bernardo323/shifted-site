@@ -38,18 +38,16 @@ export function SegmentSales() {
             <h3 className="t-h3">{markets[id].name}</h3>
             <dl className="mt-4 grid gap-5">
               {segments.filter((segment) => segment.market === id).map((segment) => (
-                <div key={segment.id}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <dt className="font-bold">
-                      {segment.name}
-                      {isTarget(id, segment.id) && <span className="t-label ml-2 font-semibold text-muted">Segmento-alvo</span>}
-                    </dt>
-                    <dd className="num font-semibold">{formatNumber(units[segment.id], 2)} mil</dd>
-                  </div>
-                  <div aria-hidden="true" className="mt-2 h-3 rounded-full bg-surface-2 ring-1 ring-line">
+                <div key={segment.id} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4">
+                  <dt className="font-bold">
+                    {segment.name}
+                    {isTarget(id, segment.id) && <span className="t-label ml-2 font-semibold text-muted">Segmento-alvo</span>}
+                  </dt>
+                  <dd className="num font-semibold">{formatNumber(units[segment.id], 2)} mil</dd>
+                  <dd aria-hidden="true" className="col-span-2 mt-2 h-3 rounded-full bg-surface-2 ring-1 ring-line">
                     <div className="h-full rounded-full bg-(--chart-shifted) transition-[width] duration-700"
                       style={{ width: `${max ? (units[segment.id] / max) * 100 : 0}%` }} />
-                  </div>
+                  </dd>
                 </div>
               ))}
             </dl>

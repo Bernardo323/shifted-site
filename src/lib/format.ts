@@ -1,4 +1,4 @@
-// Formatos PT-PT (SPEC, secção 6): 1 234,5 €; 12,3%.
+// Formatos PT-PT (SPEC, secção 6): 1 234,5 €; 12,3%; negativos com o sinal de menos tipográfico (−1,1 M€).
 const formatters = new Map<number, Intl.NumberFormat>();
 
 export function formatNumber(value: number, digits = 0): string {
@@ -7,7 +7,7 @@ export function formatNumber(value: number, digits = 0): string {
     f = new Intl.NumberFormat('pt-PT', { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: 'always' });
     formatters.set(digits, f);
   }
-  return f.format(value);
+  return f.format(value).replace('-', '\u2212');
 }
 
 export const formatEuro = (value: number, digits = 0) => `${formatNumber(value, digits)} €`;

@@ -91,9 +91,9 @@ export default function InvestidoresPage() {
       </Section>
 
       <Section id="jogadas" title="Jogada a jogada" className="pt-0 md:pt-0">
-        <div role="region" aria-labelledby="jogadas-titulo" tabIndex={0} className="card overflow-x-auto">
+        <div role="region" aria-labelledby="jogadas-tabela" tabIndex={0} className="card overflow-x-auto">
           <table className="num w-full min-w-[60rem] text-left">
-            <caption className="sr-only">Resultados da Shifted por jogada</caption>
+            <caption id="jogadas-tabela" className="sr-only">Resultados da Shifted por jogada</caption>
             <thead className="t-label text-muted">
               <tr className="border-b border-line">
                 <th scope="col" className="compare-label py-4">Jogada</th>

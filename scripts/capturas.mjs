@@ -1,6 +1,7 @@
 // Capturas de ecrã das páginas exportadas (SPEC, secção 9).
 // Uso: npm run build && npm run capturas -- / /telemoveis
 //      npm run capturas -- /rota-que-nao-existe   (o 404 do próprio documento é esperado)
+//      npm run capturas -- "/?apresentacao=1"   (modo apresentação)
 //      npm run capturas -- --estados   (cores de cada modelo, carrinho com 2 artigos e aviso, pelo teclado)
 // Guarda em capturas/ e falha se houver erros na consola, 404, scroll horizontal ou falhas de teclado.
 // Usa o Chromium do Playwright se existir; senão o Chrome instalado (ou CHROMIUM_PATH).
@@ -85,9 +86,19 @@ for (const route of routes.length || withStates ? routes : ['/']) {
       const missing = response?.status() === 404;
       if (missing) errors.splice(errors.indexOf(`404 ${route}`), 1);
       await page.evaluate(() => document.fonts.ready);
+      // Percorre a página para os blocos entrarem (components/Reveal.tsx) e volta ao topo
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight / 2) {
+          window.scrollTo(0, y);
+          await new Promise((ok) => setTimeout(ok, 80));
+        }
+        window.scrollTo(0, 0);
+      });
       await page.waitForTimeout(1200); // fim das animações de entrada
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      const name = `${route === '/' ? 'inicio' : route.slice(1).replaceAll('/', '_')}-${width}x${height}-${theme === 'light' ? 'claro' : 'escuro'}.png`;
+      const [path, query] = route.split('?'); // /?apresentacao=1 → inicio-apresentacao-1
+      const slug = `${path === '/' ? 'inicio' : path.slice(1).replaceAll('/', '_')}${query ? `-${query.replace(/[=&]/g, '-')}` : ''}`;
+      const name = `${slug}-${width}x${height}-${theme === 'light' ? 'claro' : 'escuro'}.png`;
       await page.screenshot({ path: join(DEST, name), fullPage: true });
       report(`${name}${missing ? ' (página 404)' : ''}`, [...errors.map((e) => `erro: ${e}`), ...(overflow > 0 ? [`scroll horizontal de ${overflow}px`] : [])]);
       await page.close();
