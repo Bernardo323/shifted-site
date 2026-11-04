@@ -60,8 +60,8 @@ export function ProductHero({ product }: { product: Product }) {
             <svg aria-hidden="true" className="absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none">
               <polygon points="0,78 100,40 100,41 0,79" style={{ fill: 'var(--line-accent)' }} opacity=".45" />
             </svg>
-            <div key={side} className="fade-in relative grid h-[90%] place-items-center">
-              <PhoneRender line={product.line} lenses={lensCount(product)} color={color.render} side={side} uid={`produto-${side}`} className="h-full w-auto" />
+            <div key={side} className="fade-in absolute inset-y-[5%] left-1/2 aspect-[360/740] -translate-x-1/2">
+              <PhoneRender line={product.line} lenses={lensCount(product)} color={color.render} side={side} uid={`produto-${side}`} className="size-full" />
             </div>
             <p className="absolute bottom-3 right-4 rounded-full bg-bg/80 px-2 py-0.5 text-xs text-muted">Render ilustrativo</p>
           </div>
