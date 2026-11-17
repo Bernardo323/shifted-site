@@ -78,8 +78,8 @@ export const site = {
 export const team = null as { name: string }[] | null;  // só nomes autorizados; secção escondida enquanto for null
 
 export const levels = {          // índice → nível (SPEC, secção 4)
-  performance: [{ min: 110, label: 'Desempenho máximo' }, { min: 95, label: 'Desempenho muito alto' }, { min: 80, label: 'Desempenho alto' }, { min: 0, label: 'Desempenho equilibrado' }],
-  battery: [{ min: 110, label: 'Autonomia máxima' }, { min: 95, label: 'Autonomia muito alta' }, { min: 80, label: 'Autonomia alta' }, { min: 0, label: 'Autonomia equilibrada' }],
+  performance: [{ min: 170, label: 'Desempenho máximo' }, { min: 140, label: 'Desempenho muito alto' }, { min: 110, label: 'Desempenho alto' }, { min: 0, label: 'Desempenho equilibrado' }],
+  battery: [{ min: 170, label: 'Autonomia máxima' }, { min: 140, label: 'Autonomia muito alta' }, { min: 110, label: 'Autonomia alta' }, { min: 0, label: 'Autonomia equilibrada' }],
 };
 
 export const indexScale = { min: 0, step: 50 };  // a escala vai até ao múltiplo de step acima do índice mais alto da gama (SPEC, secção 4)
@@ -110,7 +110,7 @@ export const shop = {
 
 export const insights = [        // só em Quem somos, na estratégia
   { id: 'online-na-moda', text: '40% dos clientes Na moda na Europa preferem comprar online', source: 'Estudo de mercado do simulador CESIM' },
-  { id: 'entusiastas-na-moda', text: 'Entusiastas e Na moda são 75% da procura europeia e os segmentos menos sensíveis ao preço', source: 'Estudo de mercado e Panorama de Mercado do simulador CESIM' },
+  { id: 'entusiastas-na-moda', text: 'Entusiastas e Na moda foram 67% das vendas na Europa na jogada 3 e são os segmentos menos sensíveis ao preço', source: 'Resultados e estudo de mercado do simulador CESIM' },
   { id: 'politicas-laborais', text: 'Os nossos dois segmentos dão importância às políticas laborais: 2,5 em 3 às relações com os sindicatos (Entusiastas) e 2,25 em 3 às quotas em cargos de gestão (Na moda)', source: 'Estudo de mercado do simulador CESIM' },
 ];
 
@@ -125,7 +125,7 @@ export const brand = {
   mission: 'Pôr desempenho de topo nas mãos de quem vive a tecnologia e dita tendências, com uma cadeia de fornecimento responsável e políticas justas para as pessoas.',
   vision: 'Ser a marca premium que mostra que desempenho e responsabilidade cabem no mesmo telemóvel: primeiro na Europa, depois na Ásia.',
   values: ['Desempenho sem atalhos', 'Fornecedores exigentes', 'Respeito pelas pessoas', 'Privacidade', 'Transparência'],
-  positioning: 'Para quem exige desempenho de topo e valoriza o design, a Shifted é a marca premium que junta tecnologia de ponta a um fornecedor de referência em qualidade e sustentabilidade e a políticas laborais exigentes.',
+  positioning: 'Para quem exige desempenho de topo e valoriza o design, a Shifted é a marca premium que junta tecnologia de ponta a fornecedores escolhidos pela qualidade e pela sustentabilidade e a políticas laborais exigentes.',
 };
 
 export const featureCopy: Record<FeatureId, string> = {
@@ -148,45 +148,65 @@ export const segments: { id: SegmentId; market: MarketId; name: string; copy: st
 ];
 
 export const products: Product[] = [
-  { id: 'shifted-pro', name: 'Shifted Pro', line: 'Sport', simulatorDesign: 'Desportivo', performance: 84, battery: 88,
-    features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente', 'seguranca'],
-    price: { europa: 569, asia: null }, // preço da J2
-    markets: ['europa'], segments: ['E', 'NM'],
+  { id: 'shifted-pro', name: 'Shifted Pro', line: 'Sport', simulatorDesign: 'Desportivo', performance: 116, battery: 158,
+    features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente'],
+    price: { europa: 519, asia: 559 }, // preços da J4
+    markets: ['europa', 'asia'], segments: ['NM', 'E'],
     tagline: 'Potência e autonomia em equilíbrio.', launchedIn: 'J1',
     colors: [
       { id: 'grafite', name: 'Grafite', render: { body: '#26272D', body2: '#3A3B43', seam: '#FF8A6B', module: '#1B1C21', ring: '#5C5F6A', mark: '#80848F', frame: '#6B6E79' } },
       { id: 'gelo', name: 'Gelo', render: { body: '#D9DCE1', body2: '#E9EBEE', seam: '#F2704E', module: '#C6CAD1', ring: '#A4A9B3', mark: '#8A8F99', frame: '#BFC3CA' } },
       { id: 'coral', name: 'Coral', render: { body: '#EC7556', body2: '#FF8F70', seam: '#26272D', module: '#D4603F', ring: '#B4553C', mark: '#9E3F25', frame: '#DE9C88' } },
     ] },
-  { id: 'shifted-ultra', name: 'Shifted Ultra', line: 'Sport', simulatorDesign: 'Desportivo', performance: 119, battery: 55,
+  { id: 'shifted-ultra', name: 'Shifted Ultra', line: 'Sport', simulatorDesign: 'Desportivo', performance: 180, battery: 89,
     features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente', 'seguranca'],
-    price: { europa: 599, asia: null }, // preço da J2
-    markets: ['europa'], segments: ['NM', 'E'],
+    price: { europa: 559, asia: 659 }, // preços da J4
+    markets: ['europa', 'asia'], segments: ['NM', 'E'],
     tagline: 'O nosso telemóvel mais rápido.', launchedIn: 'J1',
     colors: [
       { id: 'ameixa', name: 'Ameixa', render: { body: '#4A2468', body2: '#5C2F80', seam: '#CDB4FF', module: '#361A4D', ring: '#7B57A1', mark: '#A98AC6', frame: '#8B6BA7' } },
       { id: 'lilas', name: 'Lilás', render: { body: '#C9B3EC', body2: '#DCCCF6', seam: '#4A2468', module: '#B59ADB', ring: '#957BC0', mark: '#6E4E9E', frame: '#C3B5DC' } },
       { id: 'onix', name: 'Ónix', render: { body: '#3D1B58', body2: '#18141C', seam: '#CDB4FF', module: '#0F0C12', ring: '#4A4253', mark: '#8C7C99', frame: '#4C4654' } },
     ] },
-  { id: 'shifted-core', name: 'Shifted Core', line: 'Sport', simulatorDesign: 'Desportivo', performance: 104, battery: 96,
-    features: ['ecra-resistente', 'seguranca'],
-    price: { europa: 549, asia: null }, // preço da J2
-    markets: ['europa'], segments: ['E', 'NM'],
+  { id: 'shifted-core', name: 'Shifted Core', line: 'Sport', simulatorDesign: 'Desportivo', performance: 156, battery: 149,
+    features: ['resolucao-ecra', 'ecra-resistente', 'seguranca'],
+    price: { europa: 529, asia: 569 }, // preços da J4
+    markets: ['europa', 'asia'], segments: ['NM', 'E'],
     tagline: 'O essencial, com desempenho e autonomia muito altos.', launchedIn: 'J2',
     colors: [
       { id: 'salva', name: 'Salva', render: { body: '#8C9F87', body2: '#A3B49D', seam: '#26272D', module: '#788B73', ring: '#677A63', mark: '#4F604B', frame: '#B3BFAE' } },
       { id: 'areia', name: 'Areia', render: { body: '#DDD0B2', body2: '#EAE0C9', seam: '#F2704E', module: '#CBBD9B', ring: '#ADA081', mark: '#8E8264', frame: '#CDC2A9' } },
       { id: 'ardosia', name: 'Ardósia', render: { body: '#38414D', body2: '#4A5461', seam: '#FF8A6B', module: '#28303A', ring: '#636D7A', mark: '#8B95A2', frame: '#737D8A' } },
     ] },
-  { id: 'shifted-max', name: 'Shifted Max', line: 'Sport', simulatorDesign: 'Desportivo', performance: 69, battery: 119,
+  { id: 'shifted-max', name: 'Shifted Max', line: 'Sport', simulatorDesign: 'Desportivo', performance: 106, battery: 185,
     features: ['camara', 'memoria', 'resolucao-ecra', 'seguranca'],
-    price: { europa: 589, asia: null }, // preço da J2
-    markets: ['europa'], segments: ['E', 'NM'],
+    price: { europa: 559, asia: 589 }, // preços da J4
+    markets: ['europa', 'asia'], segments: ['NM', 'E'],
     tagline: 'A nossa maior autonomia.', launchedIn: 'J2',
     colors: [
       { id: 'azul-petroleo', name: 'Azul-petróleo', render: { body: '#1D4A56', body2: '#285E6B', seam: '#FF8A6B', module: '#143740', ring: '#4B7A86', mark: '#7EA4AE', frame: '#5E8994' } },
       { id: 'nevoa', name: 'Névoa', render: { body: '#C8D2DB', body2: '#DCE3E9', seam: '#1D4A56', module: '#B5C0CB', ring: '#95A3B0', mark: '#7B8A99', frame: '#BBC6D0' } },
       { id: 'cobre', name: 'Cobre', render: { body: '#B2663F', body2: '#C97C53', seam: '#1D4A56', module: '#98512E', ring: '#8C4B2B', mark: '#71381C', frame: '#D49C7C' } },
+    ] },
+  { id: 'shifted-edge', name: 'Shifted Edge', line: 'Avant', simulatorDesign: 'Vanguarda', performance: 144, battery: 123,
+    features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente', 'seguranca'],
+    price: { europa: 549, asia: 659 }, // preços da J4
+    markets: ['europa', 'asia'], segments: ['NM', 'E', 'CT'],
+    tagline: 'O nosso design mais ousado.', launchedIn: 'J3',
+    colors: [
+      { id: 'ambar', name: 'Âmbar', render: { body: '#D9921C', body2: '#EBA83A', seam: '#26272D', module: '#B97A12', ring: '#A86E14', mark: '#7E5208', frame: '#E2B465' } },
+      { id: 'indigo', name: 'Índigo', render: { body: '#2E2F78', body2: '#3D3F93', seam: '#FF8A6B', module: '#22235C', ring: '#5254A3', mark: '#8587C9', frame: '#6668AE' } },
+      { id: 'menta', name: 'Menta', render: { body: '#A8D8C5', body2: '#C2E6D7', seam: '#2E2F78', module: '#90C6B1', ring: '#76AE98', mark: '#4F8A73', frame: '#B6DDCD' } },
+    ] },
+  { id: 'shifted-terra', name: 'Shifted Terra', line: 'Classic', simulatorDesign: 'Clássico', performance: 85, battery: 90,
+    features: ['camara', 'ecra-resistente'],
+    price: { europa: 359, asia: 369 }, // preços da J4
+    markets: ['europa', 'asia'], segments: ['C', 'CP', 'SC'],
+    tagline: 'O essencial bem feito, ao preço mais acessível da gama.', launchedIn: 'J4',
+    colors: [
+      { id: 'azeitona', name: 'Azeitona', render: { body: '#3E4A33', body2: '#4F5D42', seam: '#E2D3A6', module: '#2E3726', ring: '#6A7559', mark: '#96A083', frame: '#7B8669' } },
+      { id: 'perola', name: 'Pérola', render: { body: '#E8E3DA', body2: '#F4F1EB', seam: '#F2704E', module: '#D7D0C4', ring: '#B6AD9F', mark: '#988E80', frame: '#D4CDC2' } },
+      { id: 'bordeus', name: 'Bordéus', render: { body: '#5A1F2B', body2: '#6F2937', seam: '#E2D3A6', module: '#43161F', ring: '#884451', mark: '#B17B86', frame: '#946169' } },
     ] },
 ];
 
@@ -198,19 +218,21 @@ export const spareColors: ProductColor[] = [
 ];
 
 export const esg = {
-  supplier: { name: 'Dallas Instruments', qualityStars: 4.5, sustainabilityStars: 4 }, // estrelas do simulador
+  supplier: { name: 'Dallas Instruments e Micro Technologies', qualityStars: 4, sustainabilityStars: 3.75 }, // J4: média das estrelas do simulador (Dallas 4 e 4,5; Micro 4 e 3)
   recycling: 'interna',              // programa próprio de recolha e reciclagem
   laborPolicies: ['Regulamentações laborais', 'Relações empresa–sindicatos', 'Quotas em cargos de gestão'],
-  packaging: { europa: 'dinamica', asia: null }, // decisão real, NÃO se apresenta ao cliente (SPEC, secção 7)
+  packaging: { europa: 'dinamica', asia: 'dinamica' }, // decisão real, NÃO se apresenta ao cliente (SPEC, secção 7)
   personalData: 'nao-recolhe',
   repairService: 'pago' as 'pago' | 'gratuito',         // há serviço de reparação, pago pelo cliente
   // reparabilidade e suporte de software, na escala do simulador; não prometer anos de atualizações
   repairabilityLevels: ['baixa', 'mediocre', 'substancial', 'elevada'] as RepairabilityLevel[], // do mais baixo para o mais alto
-  repairabilityByRound: { J1: 'baixa', J2: 'mediocre', J3: null, J4: null } as Record<Round, RepairabilityLevel | null>,
-  certificationByRound: { J1: 'bronze', J2: null, J3: null, J4: null } as Record<Round, 'bronze' | 'prata' | 'ouro' | null>, // a Prata da J2 entra com os resultados de 10/11
+  repairabilityByRound: { J1: 'baixa', J2: 'mediocre', J3: 'elevada', J4: 'elevada' } as Record<Round, RepairabilityLevel | null>,
+  certificationByRound: { J1: 'bronze', J2: 'prata', J3: 'ouro', J4: null } as Record<Round, 'bronze' | 'prata' | 'ouro' | null>, // a Prata da J4 entra com os resultados de 24/11
   scoresByRound: {               // avaliação externa; reputacao = pontuação ESG global
     J1: { E: 5.65, S: 7.93, G: 7.39, longevidade: 6.27, designEmbalagem: 3.28, producao: 7.38, reputacao: 5.99 },
-    J2: null, J3: null, J4: null,
+    J2: { E: 5.94, S: 7.65, G: 5.97, longevidade: 7.06, designEmbalagem: 3.52, producao: 7.24, reputacao: 6.26 },
+    J3: { E: 6.43, S: 6.53, G: 5, longevidade: 8.84, designEmbalagem: 3.51, producao: 6.94, reputacao: 6.24 }, // notas da Europa
+    J4: null,
   } as Record<Round, EsgScores | null>,
   scoreScale: { min: 1, max: 10 },                          // 1 (pior) a 10 (melhor)
   certificationMinScore: { bronze: 4.75, prata: 5.5, ouro: 6.25 }, // mínimo de reputacao
@@ -234,10 +256,15 @@ export const markets: Record<MarketId, {
       // Balcãs Ocidentais (o Kosovo não tem código numérico: identifica-se pelo nome no mapa)
       '008', '070', '499', '807', '688', 'Kosovo',
     ],
-    byRound: { J1: { units: 137580, revenue: 81647000, marketShare: 16.9 }, J2: null, J3: null, J4: null },
+    byRound: {
+      J1: { units: 137580, revenue: 81647000, marketShare: 16.9 },
+      J2: { units: 576410, revenue: 339909000, marketShare: 25.7 },
+      J3: { units: 1746050, revenue: 988813000, marketShare: 35.9 },
+      J4: null,
+    },
   },
   asia: {
-    name: 'Ásia', status: 'planeado', since: null,
+    name: 'Ásia', status: 'ativo', since: 'J3',
     countries: [
       // Ásia Oriental (M49), com Taiwan
       '156', '344', '446', '392', '496', '408', '410', '158',
@@ -246,7 +273,7 @@ export const markets: Record<MarketId, {
       // Ásia do Sul, sem o Irão
       '004', '050', '064', '356', '462', '524', '586', '144',
     ],
-    byRound: { J1: null, J2: null, J3: null, J4: null },
+    byRound: { J1: null, J2: null, J3: { units: 367480, revenue: 214021000, marketShare: 24.4 }, J4: null },
   },
 };
 
@@ -258,9 +285,17 @@ export const rounds: RoundData[] = [
     unitsBySegment: { europa: { C: 6.11, NM: 65.81, SC: 8.37, E: 57.29 }, asia: null } },
   { id: 'J2', deadline: '2026-11-09',
     strategy: 'Alargámos a gama para quatro telemóveis, com o lançamento do Shifted Core e do Shifted Max, cada um com um papel próprio. Levámos as especificações ao limite que a nossa competência permite e passámos a gama toda para o design Desportivo. Fixámos os preços entre 549 € e 599 €, subimos a reparabilidade, decidimos comprar a certificação Prata e duplicámos o investimento em I&D.',
+    // resultados do CESIM de 10/11/2026
+    sharePrice: 51.57, revenue: 339909000, netProfit: 64984000, rd: 20000000, rank: 1,
+    unitsBySegment: { europa: { C: 39.99, NM: 268.61, SC: 42.64, E: 225.18 }, asia: null } },
+  { id: 'J3', deadline: '2026-11-16',
+    strategy: 'Lançámos o Shifted Edge, um telemóvel de design Vanguarda, e entrámos na Ásia com ele. Levámos a gama ao novo limite de especificações e baixámos os preços entre 10 € e 30 €. Subimos a reparabilidade para o nível mais alto do simulador, decidimos comprar a certificação Ouro e duplicámos outra vez o investimento em I&D.',
+    // resultados do CESIM de 16/11/2026
+    sharePrice: 201.4, revenue: 1202833000, netProfit: 307241000, rd: 40000000, rank: 1,
+    unitsBySegment: { europa: { C: 225.14, NM: 688.34, SC: 169.47, E: 663.1 }, asia: { CP: 8.63, NM: 157.18, SC: 28.97, CT: 172.7 } } },
+  { id: 'J4', deadline: '2026-11-23',
+    strategy: 'Levámos os seis telemóveis aos dois mercados e lançámos o Shifted Terra, o nosso modelo de entrada, em design Clássico. Levámos os outros cinco ao novo limite de especificações, baixámos os preços na Europa e fixámos preços próprios na Ásia. Passámos a comprar também à Micro Technologies, decidimos comprar a certificação Prata e mantivemos a reparabilidade no nível mais alto.',
     sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },
-  { id: 'J3', deadline: '2026-11-16', strategy: null, sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },
-  { id: 'J4', deadline: '2026-11-23', strategy: null, sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },
 ];
 
 // Plano para o Ano 5, no fim da linha do tempo da estratégia em Quem somos; o bloco fica escondido enquanto for null.
