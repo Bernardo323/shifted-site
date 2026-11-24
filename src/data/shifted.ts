@@ -110,8 +110,9 @@ export const shop = {
 
 export const insights = [        // só em Quem somos, na estratégia
   { id: 'online-na-moda', text: '40% dos clientes Na moda na Europa preferem comprar online', source: 'Estudo de mercado do simulador CESIM' },
-  { id: 'entusiastas-na-moda', text: 'Entusiastas e Na moda foram 67% das vendas na Europa na jogada 3 e são os segmentos menos sensíveis ao preço', source: 'Resultados e estudo de mercado do simulador CESIM' },
-  { id: 'politicas-laborais', text: 'Os nossos dois segmentos dão importância às políticas laborais: 2,5 em 3 às relações com os sindicatos (Entusiastas) e 2,25 em 3 às quotas em cargos de gestão (Na moda)', source: 'Estudo de mercado do simulador CESIM' },
+  { id: 'entusiastas-na-moda', text: 'Entusiastas e Na moda foram metade das vendas na Europa na jogada 4 e continuam a ser os segmentos menos sensíveis ao preço', source: 'Resultados e estudo de mercado do simulador CESIM' },
+  { id: 'segmentos-entrada', text: 'Na jogada 4, os Conservadores cresceram 2,6 vezes na Europa e os Conscientes do preço 9,7 vezes na Ásia, os dois segmentos principais do Shifted Terra', source: 'Resultados do simulador CESIM' },
+  { id: 'politicas-laborais', text: 'Os Entusiastas dão 2,5 em 3 às relações com os sindicatos, e Na moda dá 2,25 em 3 às quotas em cargos de gestão', source: 'Estudo de mercado do simulador CESIM' },
 ];
 
 export const competition = { teams: 8 };
@@ -227,12 +228,12 @@ export const esg = {
   // reparabilidade e suporte de software, na escala do simulador; não prometer anos de atualizações
   repairabilityLevels: ['baixa', 'mediocre', 'substancial', 'elevada'] as RepairabilityLevel[], // do mais baixo para o mais alto
   repairabilityByRound: { J1: 'baixa', J2: 'mediocre', J3: 'elevada', J4: 'elevada' } as Record<Round, RepairabilityLevel | null>,
-  certificationByRound: { J1: 'bronze', J2: 'prata', J3: 'ouro', J4: null } as Record<Round, 'bronze' | 'prata' | 'ouro' | null>, // a Prata da J4 entra com os resultados de 24/11
+  certificationByRound: { J1: 'bronze', J2: 'prata', J3: 'ouro', J4: 'prata' } as Record<Round, 'bronze' | 'prata' | 'ouro' | null>, // confirmadas pelos resultados de cada jogada
   scoresByRound: {               // avaliação externa; reputacao = pontuação ESG global
     J1: { E: 5.65, S: 7.93, G: 7.39, longevidade: 6.27, designEmbalagem: 3.28, producao: 7.38, reputacao: 5.99 },
     J2: { E: 5.94, S: 7.65, G: 5.97, longevidade: 7.06, designEmbalagem: 3.52, producao: 7.24, reputacao: 6.26 },
     J3: { E: 6.43, S: 6.53, G: 5, longevidade: 8.84, designEmbalagem: 3.51, producao: 6.94, reputacao: 6.24 }, // notas da Europa
-    J4: null,
+    J4: { E: 5.49, S: 6.32, G: 5, longevidade: 7.97, designEmbalagem: 3.91, producao: 4.59, reputacao: 6.13 }, // notas da Europa
   } as Record<Round, EsgScores | null>,
   scoreScale: { min: 1, max: 10 },                          // 1 (pior) a 10 (melhor)
   certificationMinScore: { bronze: 4.75, prata: 5.5, ouro: 6.25 }, // mínimo de reputacao
@@ -260,7 +261,7 @@ export const markets: Record<MarketId, {
       J1: { units: 137580, revenue: 81647000, marketShare: 16.9 },
       J2: { units: 576410, revenue: 339909000, marketShare: 25.7 },
       J3: { units: 1746050, revenue: 988813000, marketShare: 35.9 },
-      J4: null,
+      J4: { units: 2621400, revenue: 1342893000, marketShare: 32.6 },
     },
   },
   asia: {
@@ -273,7 +274,7 @@ export const markets: Record<MarketId, {
       // Ásia do Sul, sem o Irão
       '004', '050', '064', '356', '462', '524', '586', '144',
     ],
-    byRound: { J1: null, J2: null, J3: { units: 367480, revenue: 214021000, marketShare: 24.4 }, J4: null },
+    byRound: { J1: null, J2: null, J3: { units: 367480, revenue: 214021000, marketShare: 24.4 }, J4: { units: 1656110, revenue: 889707000, marketShare: 29.8 } },
   },
 };
 
@@ -295,7 +296,9 @@ export const rounds: RoundData[] = [
     unitsBySegment: { europa: { C: 225.14, NM: 688.34, SC: 169.47, E: 663.1 }, asia: { CP: 8.63, NM: 157.18, SC: 28.97, CT: 172.7 } } },
   { id: 'J4', deadline: '2026-11-23',
     strategy: 'Levámos os seis telemóveis aos dois mercados e lançámos o Shifted Terra, o nosso modelo de entrada, em design Clássico. Levámos os outros cinco ao novo limite de especificações, baixámos os preços na Europa e fixámos preços próprios na Ásia. Passámos a comprar também à Micro Technologies, decidimos comprar a certificação Prata e mantivemos a reparabilidade no nível mais alto.',
-    sharePrice: null, revenue: null, netProfit: null, rd: null, rank: null, unitsBySegment: null },
+    // resultados do CESIM de 23/11/2026 (última jogada)
+    sharePrice: 472.88, revenue: 2232600000, netProfit: 729979000, rd: 10000000, rank: 1,
+    unitsBySegment: { europa: { C: 763.27, NM: 790.85, SC: 390.49, E: 676.79 }, asia: { CP: 410.62, NM: 504.41, SC: 375.48, CT: 365.59 } } },
 ];
 
 // Plano para o Ano 5, no fim da linha do tempo da estratégia em Quem somos; o bloco fica escondido enquanto for null.
