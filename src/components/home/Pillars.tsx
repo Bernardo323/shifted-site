@@ -16,7 +16,7 @@ export function Pillars() {
     {
       icon: 'people',
       title: 'Feito com responsabilidade',
-      text: 'Um fornecedor de referência em qualidade e sustentabilidade, um programa próprio de reciclagem e políticas laborais exigentes.',
+      text: 'Fornecedores escolhidos pela qualidade e pela sustentabilidade, um programa próprio de reciclagem e políticas laborais exigentes.',
     },
     {
       icon: 'diagonal',
