@@ -35,7 +35,7 @@ export default function SustentabilidadePage() {
         <ul className="grid gap-4 lg:grid-cols-3">
           <li className="card p-6 md:p-8">
             <div className="flex items-center gap-4"><Tile icon="award" /><h3 className="t-h3">Fornecedor</h3></div>
-            <p className="mt-4 text-muted">Escolhemos um fornecedor de referência em qualidade e sustentabilidade.</p>
+            <p className="mt-4 text-muted">Escolhemos os fornecedores pela qualidade e pela sustentabilidade.</p>
             <dl className="mt-5 grid grid-cols-2 gap-4">
               <div>
                 <dt className="t-label text-muted">Qualidade</dt>
