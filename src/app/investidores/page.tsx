@@ -137,7 +137,7 @@ export default function InvestidoresPage() {
                         <td className="px-4 py-4">{show(round.revenue, formatEuro)}</td>
                         <td className="px-4 py-4">{show(round.netProfit, formatEuro)}</td>
                         <td className="px-4 py-4">{show(round.rd, formatEuro)}</td>
-                        {shares.map((value, index) => <td key={shareMarkets[index]} className="px-4 py-4">{show(value, formatPercent)}</td>)}
+                        {shares.map((value, index) => <td key={shareMarkets[index]} className="px-4 py-4">{value == null && markets[shareMarkets[index]].since !== null && rounds.findIndex((item) => item.id === round.id) < rounds.findIndex((item) => item.id === markets[shareMarkets[index]].since) ? <span className="text-muted" title="Ainda não vendíamos neste mercado">—</span> : show(value, formatPercent)}</td>)}
                       </>
                     ) : <td colSpan={5 + shareMarkets.length} className="px-4 py-4">{emBreve}</td>}
                   </tr>
