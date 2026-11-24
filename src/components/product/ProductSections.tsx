@@ -126,7 +126,7 @@ export function Responsibility({ product }: { product: Product }) {
         <ul className="mt-10 grid gap-4">
           <li className="card p-6 md:p-8">
             <div className="flex items-center gap-4"><Tile icon="award" /><h3 className="t-h3">Fornecedor</h3></div>
-            <p className="mt-4 text-muted">O {product.name} é feito com um fornecedor de referência. Classificação do simulador CESIM:</p>
+            <p className="mt-4 text-muted">O {product.name} é feito com fornecedores escolhidos pela qualidade e pela sustentabilidade. Classificação do simulador CESIM:</p>
             <dl className="mt-4 grid grid-cols-2 gap-4">
               <div>
                 <dt className="t-label text-muted">Qualidade</dt>
