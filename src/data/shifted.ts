@@ -122,11 +122,11 @@ export const brand = {
   slogan: { en: 'The world shifted. Did you?', pt: 'O mundo mudou. E tu?' }, // o pt já traz pontuação
   origin: 'A Shifted nasceu em outubro de 2026, numa sala de aula. É a empresa de uma equipa de estudantes da Licenciatura em Gestão da ESGHT, Universidade do Algarve, criada na unidade curricular de Marketing, no simulador CESIM Marketing.',
   originLine: 'A Shifted não existe fora do simulador. As decisões, sim: cada preço, cada fornecedor e cada política foram escolhidos por nós e postos à prova contra sete empresas concorrentes.',
-  // rascunho v2, a validar pelo grupo
-  mission: 'Pôr desempenho de topo nas mãos de quem vive a tecnologia e dita tendências, com uma cadeia de fornecimento responsável e políticas justas para as pessoas.',
-  vision: 'Ser a marca premium que mostra que desempenho e responsabilidade cabem no mesmo telemóvel: primeiro na Europa, depois na Ásia.',
+  // missão, visão e posicionamento revistos no relatório final (Plano de Marketing do Ano 5)
+  mission: 'Pôr desempenho de topo e responsabilidade comprovada ao alcance de cada cliente, de quem vive a tecnologia a quem compra pelo preço, com fornecedores exigentes, políticas justas para as pessoas e telemóveis feitos para durar.',
+  vision: 'Ser a marca de smartphones que mostra, na Europa e na Ásia, que desempenho e responsabilidade cabem em qualquer telemóvel.',
   values: ['Desempenho sem atalhos', 'Fornecedores exigentes', 'Respeito pelas pessoas', 'Privacidade', 'Transparência'],
-  positioning: 'Para quem exige desempenho de topo e valoriza o design, a Shifted é a marca premium que junta tecnologia de ponta a fornecedores escolhidos pela qualidade e pela sustentabilidade e a políticas laborais exigentes.',
+  positioning: 'Para quem exige desempenho de topo e para quem procura um telemóvel responsável a um preço acessível, a Shifted é a marca de smartphones que junta tecnologia de ponta a uma responsabilidade comprovada: fornecedores escolhidos pela qualidade e pela sustentabilidade, reparabilidade elevada, políticas laborais exigentes, reciclagem própria e nenhuma recolha de dados pessoais.',
 };
 
 export const featureCopy: Record<FeatureId, string> = {
