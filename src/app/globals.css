@@ -233,6 +233,7 @@ main:focus { outline: none; }
 
   /* Etiqueta "Novo" (lib/products.ts, isNew): coral da marca com texto escuro, AA nos dois temas.
      A margem negativa compensa o padding: o rótulo da linha fica com a mesma altura nos cartões com e sem etiqueta. */
+  .badge-leaving { display: inline-block; margin-block: -0.125rem; padding: 0.0625rem 0.5625rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-weight: 700; }
   .badge-new { display: inline-block; margin-block: -0.125rem; padding: 0.125rem 0.625rem; border-radius: 999px; background: var(--accent); color: #22122E; font-weight: 700; }
 
   /* Grupo de opções em pílula (Frente/Verso, mercado) */
