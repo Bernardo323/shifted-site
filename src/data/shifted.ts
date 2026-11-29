@@ -51,6 +51,7 @@ export type Product = {
   segments: SegmentId[];       // principal primeiro
   tagline: string;
   launchedIn: Round;
+  leaving?: string;            // etiqueta de saída da gama (ex.: "Sai da gama no Ano 5"); sem ela, nada aparece
   colors: ProductColor[];      // só estética, o preço não muda; a primeira é a cor por omissão
 };
 
@@ -123,10 +124,10 @@ export const brand = {
   origin: 'A Shifted nasceu em outubro de 2026, numa sala de aula. É a empresa de uma equipa de estudantes da Licenciatura em Gestão da ESGHT, Universidade do Algarve, criada na unidade curricular de Marketing, no simulador CESIM Marketing.',
   originLine: 'A Shifted não existe fora do simulador. As decisões, sim: cada preço, cada fornecedor e cada política foram escolhidos por nós e postos à prova contra sete empresas concorrentes.',
   // missão, visão e posicionamento revistos no relatório final (Plano de Marketing do Ano 5)
-  mission: 'Pôr desempenho de topo e responsabilidade comprovada ao alcance de cada cliente, de quem vive a tecnologia a quem compra pelo preço, com fornecedores exigentes, políticas justas para as pessoas e telemóveis feitos para durar.',
+  mission: 'Pôr bons telemóveis, feitos com responsabilidade, ao alcance de cada cliente, de quem vive a tecnologia a quem compra pelo preço, com fornecedores exigentes, políticas justas para as pessoas e telemóveis feitos para durar.',
   vision: 'Ser a marca de smartphones que mostra, na Europa e na Ásia, que desempenho e responsabilidade cabem em qualquer telemóvel.',
   values: ['Desempenho sem atalhos', 'Fornecedores exigentes', 'Respeito pelas pessoas', 'Privacidade', 'Transparência'],
-  positioning: 'Para quem exige desempenho de topo e para quem procura um telemóvel responsável a um preço acessível, a Shifted é a marca de smartphones que junta tecnologia de ponta a uma responsabilidade comprovada: fornecedores escolhidos pela qualidade e pela sustentabilidade, reparabilidade elevada, políticas laborais exigentes, reciclagem própria e nenhuma recolha de dados pessoais.',
+  positioning: 'Para quem quer o melhor desempenho e para quem procura um bom telemóvel ao melhor preço, a Shifted é a marca de smartphones que mostra como é feito cada telemóvel: fornecedores escolhidos pela qualidade e pela sustentabilidade, certificação Prata, reparabilidade elevada, regras laborais exigentes, reciclagem própria e nenhum dado pessoal recolhido.',
 };
 
 export const featureCopy: Record<FeatureId, string> = {
@@ -193,7 +194,7 @@ export const products: Product[] = [
     features: ['camara', 'memoria', 'resolucao-ecra', 'ecra-resistente', 'seguranca'],
     price: { europa: 549, asia: 659 }, // preços da J4
     markets: ['europa', 'asia'], segments: ['NM', 'E', 'CT'],
-    tagline: 'O nosso design mais ousado.', launchedIn: 'J3',
+    tagline: 'O nosso design mais ousado.', launchedIn: 'J3', leaving: 'Sai da gama no Ano 5',
     colors: [
       { id: 'ambar', name: 'Âmbar', render: { body: '#D9921C', body2: '#EBA83A', seam: '#26272D', module: '#B97A12', ring: '#A86E14', mark: '#7E5208', frame: '#E2B465' } },
       { id: 'indigo', name: 'Índigo', render: { body: '#2E2F78', body2: '#3D3F93', seam: '#FF8A6B', module: '#22235C', ring: '#5254A3', mark: '#8587C9', frame: '#6668AE' } },
@@ -303,4 +304,38 @@ export const rounds: RoundData[] = [
 
 // Plano para o Ano 5, no fim da linha do tempo da estratégia em Quem somos; o bloco fica escondido enquanto for null.
 // Para o preencher, troca o null do fim por { title: '…', points: ['…', '…'] }.
-export const nextYear: { title: string; points: string[] } | null = null;
+export const nextYear: { title: string; points: string[] } | null = {
+  title: 'A nossa proposta para o próximo ano, que o simulador já não testa: o Lite e a campanha “Shift to Lite”.',
+  points: [
+    'Lançar o Shifted Lite, um telemóvel de design Clássico a 299 €, no lugar do Edge, nos dois mercados.',
+    'Lançá-lo com a campanha “Shift to Lite”: influenciadores de tecnologia e de sustentabilidade recebem um Lite e testam-no sem guião, no YouTube, no Instagram e no TikTok.',
+    'Dar mais especificações aos outros cinco telemóveis e baixar os preços, sobretudo na Ásia.',
+    'Manter a certificação Prata, a reparabilidade no nível mais alto e os dois fornecedores.',
+  ],
+};
+
+// Lançamento do Ano 5 (proposta da equipa, fora da loja): bloco no Início e em Telemóveis; escondido enquanto for null.
+export const nextLaunch: {
+  name: string;
+  line: Line;
+  label: string;                         // etiqueta no lugar de "Novo"
+  tagline: string;
+  price: Record<MarketId, number | null>; // euros
+  lenses: 2 | 3;
+  render: PhoneColors;
+  note: string;                          // aviso de que é uma proposta
+  campaign: { name: string; text: string } | null;
+} | null = {
+  name: 'Shifted Lite',
+  line: 'Classic',
+  label: 'Chega no Ano 5',
+  tagline: 'A forma mais barata de ter um Shifted, com os mesmos fornecedores e as mesmas regras. Entra no lugar do Edge, nos dois mercados.',
+  price: { europa: 299, asia: 299 },
+  lenses: 2,
+  render: { body: '#DCCFEF', body2: '#EAE2F7', seam: '#F2704E', module: '#CBBCE3', ring: '#A897C6', mark: '#86749F', frame: '#D3C8E6' },
+  note: 'Proposta da equipa para o próximo ano: o simulador já não a testa, e o Lite ainda não está à venda.',
+  campaign: {
+    name: 'Shift to Lite',
+    text: 'No lançamento, influenciadores de tecnologia e de sustentabilidade vão receber um Lite e testá-lo sem guião, no YouTube, no Instagram e no TikTok.',
+  },
+};
