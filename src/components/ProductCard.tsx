@@ -29,6 +29,7 @@ export function ProductCard({ product, market, uid }: ProductCardProps) {
           <p className="t-label flex flex-wrap items-center gap-x-3 gap-y-1 text-(--line-accent-ink)">
             <span>Linha {product.line}</span>
             {isNew(product) && <span className="badge-new"><span className="sr-only">, </span>Novo</span>}
+            {product.leaving && <span className="badge-leaving"><span className="sr-only">, </span>{product.leaving}</span>}
           </p>
           <h3 className="t-h3 mt-1">
             <Link href={productHref(product)} className="rounded-sm hover:underline">{product.name}</Link>
