@@ -9,13 +9,14 @@ type PhoneRenderProps = {
   side: 'back' | 'front';
   uid: string;                  // prefixo único para os ids do SVG
   shadow?: boolean;             // sombra de contacto; desligar quando o render está rodado ou cortado
+  stacked?: boolean;            // duas lentes uma por cima da outra, com o flash ao lado da de baixo (Lite)
   className?: string;
 };
 
 // Render próprio em SVG (sem 3D, nunca desmontado). Luz de cima à esquerda.
 // O corpo vem da cor escolhida; o fundo de ecrã vem de [data-line] em globals.css.
 // Costura diagonal em todas as linhas; o módulo da câmara segue lineDesigns (horizontal, vertical ou compacto).
-export function PhoneRender({ line, lenses, color, side, uid, shadow = true, className }: PhoneRenderProps) {
+export function PhoneRender({ line, lenses, color, side, uid, shadow = true, stacked = false, className }: PhoneRenderProps) {
   const id = (name: string) => `${uid}-${name}`;
   const url = (name: string) => `url(#${id(name)})`;
   const vars = {
@@ -123,7 +124,7 @@ export function PhoneRender({ line, lenses, color, side, uid, shadow = true, cla
             <rect x="96" y="-300" width="30" height="1400" transform="rotate(32 120 260)" fill={url('glare')} opacity=".7" />
           </g>
           <rect x="26.5" y="21.5" width="307" height="677" rx="49.5" fill="none" stroke="#000" strokeOpacity=".3" />
-          <CameraModule uid={uid} {...CAMERAS[lineDesigns[line].camera][lenses]} />
+          <CameraModule uid={uid} {...CAMERAS[lineDesigns[line].camera][lenses]} {...(stacked && lenses === 2 ? STACKED : {})} />
         </>
       ) : (
         <>
@@ -193,6 +194,9 @@ const CAMERAS: Record<(typeof lineDesigns)[Line]['camera'], Record<LensCount, Ca
     3: { x: 46, y: 46, width: 160, height: 160, radius: 42, lenses: [[92, 92], [160, 92], [92, 160]], lensScale: 0.8, flash: [160, 160] },
   },
 };
+
+// Variante empilhada: as duas lentes na coluna da esquerda e o flash ao lado da de baixo
+const STACKED: Pick<CameraLayout, 'lenses' | 'flash'> = { lenses: [[92, 92], [92, 160]], flash: [160, 160] };
 
 type CameraModuleProps = CameraLayout & { uid: string };
 

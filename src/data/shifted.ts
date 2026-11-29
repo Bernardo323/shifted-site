@@ -322,6 +322,7 @@ export const nextLaunch: {
   tagline: string;
   price: Record<MarketId, number | null>; // euros
   lenses: 2 | 3;
+  stacked: boolean;                      // lentes empilhadas, como no render da apresentação
   render: PhoneColors;
   note: string;                          // aviso de que é uma proposta
   campaign: { name: string; text: string } | null;
@@ -332,7 +333,8 @@ export const nextLaunch: {
   tagline: 'A forma mais barata de ter um Shifted, com os mesmos fornecedores e as mesmas regras. Entra no lugar do Edge, nos dois mercados.',
   price: { europa: 299, asia: 299 },
   lenses: 2,
-  render: { body: '#DCCFEF', body2: '#EAE2F7', seam: '#F2704E', module: '#CBBCE3', ring: '#A897C6', mark: '#86749F', frame: '#D3C8E6' },
+  stacked: true,
+  render: { body: '#E3DEE8', body2: '#EFECF3', seam: '#F2704E', module: '#D1CBDA', ring: '#BDB5C9', mark: '#857F8E', frame: '#C9C4D0' },
   note: 'Proposta da equipa para o próximo ano: o simulador já não a testa, e o Lite ainda não está à venda.',
   campaign: {
     name: 'Shift to Lite',
