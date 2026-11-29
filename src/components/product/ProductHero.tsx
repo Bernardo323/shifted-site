@@ -76,6 +76,7 @@ export function ProductHero({ product }: { product: Product }) {
           <p className="t-label flex flex-wrap items-center gap-x-3 gap-y-1 text-(--line-accent-ink)">
             <span>Linha {product.line}</span>
             {isNew(product) && <span className="badge-new"><span className="sr-only">, </span>Novo</span>}
+            {product.leaving && <span className="badge-leaving"><span className="sr-only">, </span>{product.leaving}</span>}
           </p>
           <h1 id="produto-titulo" className="t-h1 mt-2">{product.name}</h1>
           <p className="t-lead mt-4 max-w-[40ch] text-muted">{product.tagline}</p>
