@@ -1,3 +1,17 @@
+# Shifted: smartphone brand website
+
+**Live:** https://shifted-site.vercel.app
+
+Website for Shifted, the smartphone brand my team ran in the CESIM Marketing simulator (Marketing course, ESGHT, University of Algarve, 2026/27). We finished 1st in all five rounds against seven other teams, and the course project was graded 20/20.
+
+The site has a product catalogue, sustainability (ESG) results, investor results for each round and a demo store. All the figures come from one data file, `src/data/shifted.ts`.
+
+**Built with:** Next.js, TypeScript, Tailwind CSS and a static export on Vercel. I built it with Claude Code.
+
+Academic project: Shifted is not a real company and the store does not sell anything.
+
+---
+
 # Shifted — site da marca
 
 Site da Shifted, a marca de smartphones criada no simulador CESIM Marketing (UC de Marketing, ESGHT/UAlg, 2026/27).
